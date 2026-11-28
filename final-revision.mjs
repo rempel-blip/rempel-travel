@@ -1,3 +1,4 @@
+import {addSunrisePlaces,addSunriseOrders} from './sunrises.mjs?v=81';
 export const REVISION='2026-11-28-final-1';
 export const PRIORITY_LABELS={main:'Обязательно посетить',needed:'Нужно посетить',desirable:'Очень желательно',optional:'Если укладывается в маршрут',possible:'Возможно посетить',reserve:'Резерв (исходный статус)'};
 export const FINAL_ORDERS={
@@ -14,6 +15,7 @@ export const FINAL_ORDERS={
  '2026-12-10':['sumidaPark10','sumidaAzumabashi','catalog-p100','catalog-p101','sensoji','kuramaeBridge10','sumidaHokusai10','touristHotelReturn10','akihabaraDeparture10','hamamatsucho10','hanedaDeparture10','pkx','pkxStorage10','airportExpress10','caoqiao10','qianmenMetro10','qianmen','shuiku'],
  '2026-12-11':['spaExit11','jingshanMetro11','jingshan','airportExpress11','pkxReturn']
 };
+addSunriseOrders(FINAL_ORDERS);
 const patch={
  latte:{date:'2026-12-07',routeDefault:true,note:'LATTE ART MANIA в Токио: совместить с Aoyama. Киотский филиал не подтверждён; не подменять его вымышленной точкой. Часы и очередь уточнить перед визитом.'},
  hijiribashi:{date:'2026-12-07',routeDefault:false,note:'Альтернатива рассвету в панорамной зоне nine hours. Выбирать один вариант по погоде; затем проверка багажа в Tourist.'},
@@ -70,7 +72,7 @@ export const finalAdditions=[
  node('jingshanMetro11','2026-12-11','Nanluoguxiang · метро к Цзиншаню','南锣鼓巷站 北京',{country:'CN',city:'Пекин',note:'Вариант станции, затем пешком к парку. Маршрут от выбранного SPA, первые поезда и время пешком проверить в AMap.'}),
  node('airportExpress11','2026-12-11','Caoqiao · Airport Express в PKX','草桥站 北京',{country:'CN',city:'Пекин',coordinateId:'caoqiao10',time:'08:30–10:00',note:'08:30 — план начала пути от парка, а не проверенное отправление поезда. Цель PKX 10:00–10:30 с получением багажа.'})
 ];
-export function revisePlaces(input){return [...input.map(p=>{const q={...p,...patch[p.id]};if(FINAL_ORDERS[q.date]&&!FINAL_ORDERS[q.date].includes(q.id)&&q.priority!=='main')q.routeDefault=false;return q;}),...finalAdditions];}
+export function revisePlaces(input){return addSunrisePlaces([...input.map(p=>{const q={...p,...patch[p.id]};if(FINAL_ORDERS[q.date]&&!FINAL_ORDERS[q.date].includes(q.id)&&q.priority!=='main')q.routeDefault=false;return q;}),...finalAdditions]);}
 export const dayNotes={
  '2026-11-29':'Камера хранения → метро → город → резерв ON → ночной SPA. Рассвет в городе исключён. Первое метро обратно допускается только после проверки прибытия CAN к 06:40–07:00; резерв — такси.',
  '2026-11-30':'CZ389 прибывает KIX T1 14:10. Rapi:t → Nankai Namba (от 34 минут по оператору, конкретный рейс не выбран). Покупка ON приоритетна; Sasabe до 18:00 только если успеваем, иначе 2 декабря.',

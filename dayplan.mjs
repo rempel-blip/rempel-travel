@@ -1,5 +1,5 @@
 // Fixed daily anchors restored from the trip discussions; dates are travel-local.
-import {FINAL_ORDERS} from './final-revision.mjs?v=78';
+import {FINAL_ORDERS} from './final-revision.mjs?v=81';
 export const DAY_ANCHORS={
  collina:{kind:'fixed',label:'Сначала La Collina, затем Нара'},
  nigatsudo:{kind:'sunset',label:'Закат · Nigatsu-dō'},

@@ -1,4 +1,4 @@
-import {revisePlaces} from './final-revision.mjs?v=78';
+import {revisePlaces} from './final-revision.mjs?v=81';
 import {tokyoNodePlace} from './catalog-additions.mjs?v=67';
 import {artSuppliesPlaces} from './art-supplies.mjs?v=67';
 import {onShopPlaces,shopEnhancements,shopOnDate} from './shop-networks.mjs?v=67';

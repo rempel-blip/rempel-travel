@@ -52,6 +52,40 @@ DESCRIPTION:Вылет CZ656 · SVO → CAN
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:sunrise-2026-11-30@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261129T223700Z
+DTEND:20261129T225200Z
+SUMMARY:К рассвету · CAN T2 · утренний свет пе
+ ред вылетом
+DESCRIPTION:Только из доступной зоны термина
+ ла\, после своевременного возвращения 
+ в аэропорт. Вид на восток и возможность
+  наблюдения не подтверждены. Не выходи
+ ть из аэропорта ради рассвета\; регистр
+ ация\, контроль и CZ389 09:40 важнее. Время н
+ апоминания — за 15 минут до расчётного 
+ восхода\, дорога отдельно. Оставайтесь 
+ в терминале\; вылет важнее. Все времена 
+ учитывают местный часовой пояс. Планов
+ ый ориентир\, не подтверждённое распис
+ ание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · CAN T2 · утренний свет 
+ перед вылетом
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · CAN T2 · утренний свет 
+ перед вылетом
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:can-return@rempel-travel
 DTSTAMP:20261128T090000Z
 SEQUENCE:1
@@ -98,6 +132,165 @@ BEGIN:VALARM
 TRIGGER:PT0M
 ACTION:DISPLAY
 DESCRIPTION:Вылет CZ389 · CAN → KIX
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sunrise-2026-12-01@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261130T213200Z
+DTEND:20261130T214700Z
+SUMMARY:К рассвету · Nakanoshima Park · рассвет у р
+ еки
+DESCRIPTION:Из THE LIVELY Osaka Honmachi к парку\, после р
+ ассвета — Osaka Station → La Collina → Нара. Парк 
+ доступен круглосуточно по Osaka Info. Конкр
+ етную площадку с открытым восточным об
+ зором выбрать на месте: здания могут за
+ крывать солнце. Время напоминания — за
+  15 минут до расчётного восхода\, дорога 
+ отдельно.  Все времена учитывают местн
+ ый часовой пояс. Плановый ориентир\, не 
+ подтверждённое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Nakanoshima Park · рассвет у
+  реки
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Nakanoshima Park · рассвет у
+  реки
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sunrise-2026-12-02@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261201T213300Z
+DTEND:20261201T214800Z
+SUMMARY:К рассвету · Osaka Castle Park · рассвет
+DESCRIPTION:Рассветный осмотр внешнего парк
+ а\, затем исходная программа дня. Парк о
+ ткрыт постоянно\; башня\, сады и внутрен
+ ние объекты имеют отдельные часы. Марк
+ ер — ориентир замка\, не проверенная пл
+ ощадка для съёмки. Время напоминания —
+  за 15 минут до расчётного восхода\, доро
+ га отдельно.  Все времена учитывают мес
+ тный часовой пояс. Плановый ориентир\, 
+ не подтверждённое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Osaka Castle Park · рассвет
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Osaka Castle Park · рассвет
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sunrise-2026-12-03@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261202T213400Z
+DTEND:20261202T214900Z
+SUMMARY:К рассвету · Nakanoshima Park · рассвет пер
+ ед Киото
+DESCRIPTION:Утренний свет у реки\, затем верн
+ уться за багажом в THE LIVELY\, выезд и Osaka Stat
+ ion → Kyoto. Это повторное посещение в друг
+ ой день с отдельной отметкой\; не замен
+ яет рассвет 1 декабря. Время напоминани
+ я — за 15 минут до расчётного восхода\, д
+ орога отдельно.  Все времена учитывают 
+ местный часовой пояс. Плановый ориенти
+ р\, не подтверждённое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Nakanoshima Park · рассвет п
+ еред Киото
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Nakanoshima Park · рассвет п
+ еред Киото
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sunrise-2026-12-04@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261203T213400Z
+DTEND:20261203T214900Z
+SUMMARY:К рассвету · Fushimi Inari · рассветный с
+ вет у тории
+DESCRIPTION:Уже запланированное место стано
+ вится утренней опорой. Рассветный свет
+  у нижней части комплекса\, без обязате
+ льного подъёма на вершину в темноте. Де
+ ревья и гора могут закрывать солнечный
+  диск\; ранний доступ и состояние дорож
+ ек перепроверить. Время напоминания — 
+ за 15 минут до расчётного восхода\, доро
+ га отдельно.  Все времена учитывают мес
+ тный часовой пояс. Плановый ориентир\, 
+ не подтверждённое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Fushimi Inari · рассветный
+  свет у тории
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Fushimi Inari · рассветный
+  свет у тории
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sunrise-2026-12-05@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261204T213500Z
+DTEND:20261204T215000Z
+SUMMARY:К рассвету · Камогава у Sanjō Ōhashi · р
+ ассвет
+DESCRIPTION:Из Four Points Flex Kyoto Oike к мосту Сандзё\
+ , затем обратно за багажом и на Kyoto Station. 
+ Время Hikari пока не подтверждено: если ра
+ ссвет мешает поезду и сбору шаттла 11:35 
+ в Одаваре — сократить утреннюю прогул
+ ку\, поезд важнее. Обзор на восток и дос
+ туп к нижней набережной не подтвержден
+ ы. Время напоминания — за 15 минут до ра
+ счётного восхода\, дорога отдельно.  Вс
+ е времена учитывают местный часовой по
+ яс. Плановый ориентир\, не подтверждённ
+ ое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Камогава у Sanjō Ōhashi ·
+  рассвет
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Камогава у Sanjō Ōhashi ·
+  рассвет
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -169,6 +362,70 @@ DESCRIPTION:Начало онсэна Ryuguden · к рассвету
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:sunrise-2026-12-06@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261205T212400Z
+DTEND:20261205T213900Z
+SUMMARY:К рассвету · Ryuguden Honkan · онсэн с 06:00
+DESCRIPTION:Согласованный рассвет в онсэне с
+ охранён. 06:00 — план начала\, не время ас
+ трономического восхода. Ранний доступ 
+ уточнить у отеля\; горный горизонт и об
+ лачность влияют на видимость. Время на
+ поминания — за 15 минут до расчётного в
+ осхода\, дорога отдельно.  Все времена у
+ читывают местный часовой пояс. Плановы
+ й ориентир\, не подтверждённое расписа
+ ние.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Ryuguden Honkan · онсэн с 06:0
+ 0
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Ryuguden Honkan · онсэн с 06:0
+ 0
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sunrise-2026-12-07@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261206T212300Z
+DTEND:20261206T213800Z
+SUMMARY:К рассвету · Hijiribashi · рассвет над Ка
+ ндой
+DESCRIPTION:Основной вариант — мост Хидзири
+ баси\; резерв — панорамная зона nine hours\, 
+ если отель подтвердит ранний доступ. В
+ ыбирайте один вариант\, затем проверка 
+ доставленного багажа в Tourist. В городе с
+ олнечный диск может быть закрыт здания
+ ми. Время напоминания — за 15 минут до р
+ асчётного восхода\, дорога отдельно.  В
+ се времена учитывают местный часовой п
+ ояс. Плановый ориентир\, не подтверждён
+ ное расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Hijiribashi · рассвет над 
+ Кандой
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Hijiribashi · рассвет над 
+ Кандой
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:sky@rempel-travel
 DTSTAMP:20261128T090000Z
 SEQUENCE:1
@@ -190,6 +447,101 @@ BEGIN:VALARM
 TRIGGER:PT0M
 ACTION:DISPLAY
 DESCRIPTION:Shibuya Sky · вход 15:00–15:20
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sunrise-2026-12-08@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261207T212400Z
+DTEND:20261207T213900Z
+SUMMARY:К рассвету · Канда у Hijiribashi · утренн
+ ий свет
+DESCRIPTION:Короткая утренняя прогулка из Tour
+ ist Akihabara перед Императорским дворцом и M
+ arunouchi. Повторный осмотр Хидзирибаси — 
+ отдельная отметка 8 декабря\; при желан
+ ии можно исключить\, сохранив дневные о
+ бязательные точки. Время напоминания 
+ — за 15 минут до расчётного восхода\, до
+ рога отдельно.  Все времена учитывают м
+ естный часовой пояс. Плановый ориентир
+ \, не подтверждённое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Канда у Hijiribashi · утре
+ нний свет
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Канда у Hijiribashi · утре
+ нний свет
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sunrise-2026-12-09@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261208T212400Z
+DTEND:20261208T213900Z
+SUMMARY:К рассвету · Shibaura Loop Bridge · рассвет п
+ о погоде
+DESCRIPTION:Только при благоприятной погоде 
+ и подтверждённом безопасном доступе. Н
+ е выходить на проезжую часть. Резерв — 
+ внешние рвы Императорского дворца\, пр
+ и опасной погоде — отель. Автоматическ
+ ой отмены или замены нет. Время напомин
+ ания — за 15 минут до расчётного восход
+ а\, дорога отдельно.  Все времена учитыв
+ ают местный часовой пояс. Плановый ори
+ ентир\, не подтверждённое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Shibaura Loop Bridge · рассве
+ т по погоде
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Shibaura Loop Bridge · рассве
+ т по погоде
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sunrise-2026-12-10@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261209T212500Z
+DTEND:20261209T214000Z
+SUMMARY:К рассвету · Sumida Park / Azumabashi · рассве
+ т
+DESCRIPTION:Утренний круг от отеля через Сум
+ иду и Адзумбаси сохранён. До 10:45 вернут
+ ься за багажом\; в 11:00 выезд в Haneda. Видим
+ ость солнца с конкретной площадки не г
+ арантируется. Время напоминания — за 15
+  минут до расчётного восхода\, дорога о
+ тдельно.  Все времена учитывают местны
+ й часовой пояс. Плановый ориентир\, не п
+ одтверждённое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Sumida Park / Azumabashi · расс
+ вет
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Sumida Park / Azumabashi · расс
+ вет
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -268,29 +620,6 @@ DESCRIPTION:Haneda T3 · Tax Free до сдачи багажа
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cz648@rempel-travel
-DTSTAMP:20261128T090000Z
-SEQUENCE:1
-DTSTART:20261210T064000Z
-DTEND:20261210T065500Z
-SUMMARY:Вылет CZ648 · HND T3 → PKX
-DESCRIPTION:Прилёт PKX 18:50\, местное время Кита
- я. Все времена учитывают местный часов
- ой пояс. По сохранённым билетам / подтв
- ерждению.
-URL:https://rempel-blip.github.io/rempel-travel/
-BEGIN:VALARM
-TRIGGER:-PT60M
-ACTION:DISPLAY
-DESCRIPTION:Вылет CZ648 · HND T3 → PKX
-END:VALARM
-BEGIN:VALARM
-TRIGGER:PT0M
-ACTION:DISPLAY
-DESCRIPTION:Вылет CZ648 · HND T3 → PKX
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:jingshan-ticket@rempel-travel
 DTSTAMP:20261128T090000Z
 SEQUENCE:1
@@ -316,6 +645,29 @@ TRIGGER:PT0M
 ACTION:DISPLAY
 DESCRIPTION:Проверить билет Цзиншаня на 11 де
  кабря
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cz648@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261210T064000Z
+DTEND:20261210T065500Z
+SUMMARY:Вылет CZ648 · HND T3 → PKX
+DESCRIPTION:Прилёт PKX 18:50\, местное время Кита
+ я. Все времена учитывают местный часов
+ ой пояс. По сохранённым билетам / подтв
+ ерждению.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Вылет CZ648 · HND T3 → PKX
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Вылет CZ648 · HND T3 → PKX
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -365,6 +717,37 @@ BEGIN:VALARM
 TRIGGER:PT0M
 ACTION:DISPLAY
 DESCRIPTION:Выйти из SPA → Цзиншань
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sunrise-2026-12-11@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261210T231100Z
+DTEND:20261210T232600Z
+SUMMARY:К рассвету · Jingshan Park · рассвет над П
+ екином
+DESCRIPTION:Сохранён согласованный рассвет. 
+ Подъём 05:00\, парк зимой с 06:30\, билет и пу
+ ть из SPA проверить заранее. В 08:30 начать 
+ путь в PKX\, целевое прибытие 10:00–10:30. Вре
+ мя напоминания — за 15 минут до расчётн
+ ого восхода\, дорога отдельно.  Все врем
+ ена учитывают местный часовой пояс. Пл
+ ановый ориентир\, не подтверждённое ра
+ списание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Jingshan Park · рассвет на
+ д Пекином
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:К рассвету · Jingshan Park · рассвет на
+ д Пекином
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

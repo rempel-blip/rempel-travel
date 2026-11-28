@@ -6813,5 +6813,213 @@
         ]
       }
     }
+  },
+  "nakanoshimaSunrise1": {
+    "query": "Nakanoshima Park Osaka",
+    "source": "https://www.openstreetmap.org/way/54037338",
+    "retrieved": "2026-11-28",
+    "precision": "OSM / Nominatim: название и город сверены. Ориентир парка/моста, не проверенная площадка с открытым восточным горизонтом.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "place_id": 266460591,
+        "osm_type": "way",
+        "osm_id": 54037338,
+        "place_rank": 24,
+        "category": "leisure",
+        "type": "park",
+        "importance": 0.41006843495098233,
+        "addresstype": "park",
+        "name": "中之島公園",
+        "display_name": "中之島公園, 北区, 大阪市, 大阪府, 日本",
+        "sourceURL": "https://www.openstreetmap.org/way/54037338"
+      },
+      "bbox": [
+        135.5070595,
+        34.6919414,
+        135.508484,
+        34.6929037
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.5077568,
+          34.6923995
+        ]
+      }
+    }
+  },
+  "sanjoSunrise5": {
+    "query": "Sanjo Ohashi Kyoto",
+    "source": "https://www.openstreetmap.org/way/571549175",
+    "retrieved": "2026-11-28",
+    "precision": "OSM / Nominatim: название и город сверены. Ориентир парка/моста, не проверенная площадка с открытым восточным горизонтом.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "place_id": 266705353,
+        "osm_type": "way",
+        "osm_id": 571549175,
+        "place_rank": 30,
+        "category": "man_made",
+        "type": "bridge",
+        "importance": 0.43106034210224703,
+        "addresstype": "man_made",
+        "name": "三条大橋",
+        "display_name": "三条大橋, 石屋町, 中京区, 京都市, 京都府, 604-8002, 日本",
+        "sourceURL": "https://www.openstreetmap.org/way/571549175"
+      },
+      "bbox": [
+        135.7713046,
+        35.0089338,
+        135.7721361,
+        35.0091583
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7717206,
+          35.0090445
+        ]
+      }
+    }
+  },
+  "canSunrise30": {
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "sourceURL": "https://en.wikipedia.org/wiki/Guangzhou_Baiyun_International_Airport"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.29889,
+          23.3925
+        ]
+      }
+    },
+    "source": "https://en.wikipedia.org/wiki/Guangzhou_Baiyun_International_Airport",
+    "retrieved": "2026-11-17",
+    "precision": "Ориентир can. Только из доступной зоны терминала, после своевременного возвращения в аэропорт. Вид на восток и возможность наблюдения не подтверждены. Не выходить из аэропорта ради рассвета; регистрация, контроль и CZ389 09:40 важнее. Не проверенный вход или площадка для наблюдения.",
+    "query": "Guangzhou Baiyun Airport Terminal 2"
+  },
+  "castleSunrise2": {
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "sourceURL": "https://en.wikipedia.org/wiki/Osaka_Castle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.52583,
+          34.68722
+        ]
+      }
+    },
+    "source": "https://en.wikipedia.org/wiki/Osaka_Castle",
+    "retrieved": "2026-11-17",
+    "precision": "Ориентир castle. Рассветный осмотр внешнего парка, затем исходная программа дня. Парк открыт постоянно; башня, сады и внутренние объекты имеют отдельные часы. Маркер — ориентир замка, не проверенная площадка для съёмки. Не проверенный вход или площадка для наблюдения.",
+    "query": "Osaka Castle Park"
+  },
+  "nakanoshimaSunrise3": {
+    "query": "Nakanoshima Park Osaka",
+    "source": "https://www.openstreetmap.org/way/54037338",
+    "retrieved": "2026-11-28",
+    "precision": "Ориентир nakanoshimaSunrise1. Утренний свет у реки, затем вернуться за багажом в THE LIVELY, выезд и Osaka Station → Kyoto. Это повторное посещение в другой день с отдельной отметкой; не заменяет рассвет 1 декабря. Не проверенный вход или площадка для наблюдения.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "place_id": 266460591,
+        "osm_type": "way",
+        "osm_id": 54037338,
+        "place_rank": 24,
+        "category": "leisure",
+        "type": "park",
+        "importance": 0.41006843495098233,
+        "addresstype": "park",
+        "name": "中之島公園",
+        "display_name": "中之島公園, 北区, 大阪市, 大阪府, 日本",
+        "sourceURL": "https://www.openstreetmap.org/way/54037338"
+      },
+      "bbox": [
+        135.5070595,
+        34.6919414,
+        135.508484,
+        34.6929037
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.5077568,
+          34.6923995
+        ]
+      }
+    }
+  },
+  "hijiribashiSunrise8": {
+    "query": "Hijiribashi Bridge Ochanomizu Tokyo Japan",
+    "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E8%81%96%E6%A9%8B+%E6%9D%B1%E4%BA%AC&limit=3&addressdetails=1&countrycodes=jp",
+    "retrieved": "2026-11-21",
+    "precision": "Ориентир hijiribashi. Короткая утренняя прогулка из Tourist Akihabara перед Императорским дворцом и Marunouchi. Повторный осмотр Хидзирибаси — отдельная отметка 8 декабря; при желании можно исключить, сохранив дневные обязательные точки. Не проверенный вход или площадка для наблюдения.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "name": "聖橋",
+        "osm_type": "way",
+        "osm_id": 544730187,
+        "countrycode": "JP",
+        "display_name": "聖橋, 本郷通り, 湯島一丁目, 湯島, 文京区, 東京都, 113-0034, 日本",
+        "sourceURL": "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E8%81%96%E6%A9%8B+%E6%9D%B1%E4%BA%AC&limit=3&addressdetails=1&countrycodes=jp"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.765524,
+          35.699747
+        ]
+      }
+    }
+  },
+  "sunriseReturn3": {
+    "query": "THE LIVELY Osaka Honmachi",
+    "feature": {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.5075433,
+          34.68274861
+        ]
+      },
+      "properties": {
+        "name": "THE LIVELY Osaka Honmachi",
+        "countrycode": "JP",
+        "sourceURL": "https://www.city.osaka.lg.jp/kenko/cmsfiles/contents/0000382/382418/202512ketsugo.pdf"
+      }
+    },
+    "source": "https://www.city.osaka.lg.jp/kenko/cmsfiles/contents/0000382/382418/202512ketsugo.pdf",
+    "retrieved": "2026-11-18",
+    "precision": "Ориентир lively. После рассвета вернуться за багажом перед выездом из Осаки. Не проверенный вход или площадка для наблюдения."
+  },
+  "sunriseReturn5": {
+    "source": "https://www.marriott.com/en-us/hotels/osayu-four-points-flex-kyoto-oike/overview/",
+    "retrieved": "2026-11-21",
+    "precision": "Ориентир fourpoints. После рассвета забрать багаж и выехать на Kyoto Station. Не задерживаться перед синкансэном и подтверждённым шаттлом. Не проверенный вход или площадка для наблюдения.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "name": "Four Points Flex Kyoto Oike",
+        "sourceURL": "https://www.marriott.com/en-us/hotels/osayu-four-points-flex-kyoto-oike/overview/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.76313,
+          35.0114
+        ]
+      }
+    },
+    "query": "Four Points Flex by Sheraton Kyoto Oike"
   }
 }
