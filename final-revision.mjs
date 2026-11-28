@@ -1,3 +1,4 @@
+import {excludedPlaceIds} from './catalog-exclusions.mjs?v=85';
 import {addSunrisePlaces,addSunriseOrders} from './sunrises.mjs?v=81';
 export const REVISION='2026-11-28-final-1';
 export const PRIORITY_LABELS={main:'Обязательно посетить',needed:'Нужно посетить',desirable:'Очень желательно',optional:'Если укладывается в маршрут',possible:'Возможно посетить',reserve:'Резерв (исходный статус)'};
@@ -72,7 +73,7 @@ export const finalAdditions=[
  node('jingshanMetro11','2026-12-11','Nanluoguxiang · метро к Цзиншаню','南锣鼓巷站 北京',{country:'CN',city:'Пекин',note:'Вариант станции, затем пешком к парку. Маршрут от выбранного SPA, первые поезда и время пешком проверить в AMap.'}),
  node('airportExpress11','2026-12-11','Caoqiao · Airport Express в PKX','草桥站 北京',{country:'CN',city:'Пекин',coordinateId:'caoqiao10',time:'08:30–10:00',note:'08:30 — план начала пути от парка, а не проверенное отправление поезда. Цель PKX 10:00–10:30 с получением багажа.'})
 ];
-export function revisePlaces(input){return addSunrisePlaces([...input.map(p=>{const q={...p,...patch[p.id]};if(FINAL_ORDERS[q.date]&&!FINAL_ORDERS[q.date].includes(q.id)&&q.priority!=='main')q.routeDefault=false;return q;}),...finalAdditions]);}
+export function revisePlaces(input){return addSunrisePlaces([...input.map(p=>{const q={...p,...patch[p.id]};if(FINAL_ORDERS[q.date]&&!FINAL_ORDERS[q.date].includes(q.id)&&q.priority!=='main')q.routeDefault=false;return q;}),...finalAdditions]).map(p=>excludedPlaceIds.has(p.id)?{...p,reviewExcluded:true}:p); }
 export const dayNotes={
  '2026-11-29':'Камера хранения → метро → город → резерв ON → ночной SPA. Рассвет в городе исключён. Первое метро обратно допускается только после проверки прибытия CAN к 06:40–07:00; резерв — такси.',
  '2026-11-30':'CZ389 прибывает KIX T1 14:10. Rapi:t → Nankai Namba (от 34 минут по оператору, конкретный рейс не выбран). Покупка ON приоритетна; Sasabe до 18:00 только если успеваем, иначе 2 декабря.',
