@@ -45,8 +45,8 @@ function setMapMode(mode){
  renderGoogleMap();$('#retryMap').onclick=()=>{if(mapMode==='google')$('#googleFrame').src=googleEmbedURL(googleQuery());else if(basemapMounted){map.invalidateSize();$('#mapProvider').onchange();}};
 }
 function renderGoogleMap(){
- const select=$('#googlePlace');if(!shown.some(p=>p.id===googlePlaceId&&!p.networkInactive))googlePlaceId='';
- select.innerHTML='<option value="">Обзор города</option>'+shown.filter(p=>!p.networkInactive).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');select.value=googlePlaceId;
+ const select=$('#googlePlace');if(!shown.some(p=>p.id===googlePlaceId&&!p.networkInactive&&!p.reviewExcluded))googlePlaceId='';
+ select.innerHTML='<option value="">Обзор города</option>'+shown.filter(p=>!p.networkInactive&&!p.reviewExcluded).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');select.value=googlePlaceId;
  if(mapMode!=='google')return;
  const query=googleQuery(),url=googleEmbedURL(query),frame=$('#googleFrame');
  if(frame.dataset.query!==query){frame.src=url;frame.dataset.query=query;}
