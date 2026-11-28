@@ -63,3 +63,5 @@ body,button,input,select,textarea,h1,h2,h3,h4,.hero h1,.leaflet-container,.leafl
 .map-column{position:static}
 
 .place-description{background:#e9ede4;border-radius:12px;padding:16px;margin:18px 0}.place-description h3{font-size:1.1rem;margin:0 0 8px}.place-description p{margin:0;line-height:1.5}
+
+.pin.category-pin{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:18px;padding:0 7px;white-space:nowrap;line-height:1;box-shadow:0 2px 5px #0004}.pin-symbol{font-size:19px;line-height:1}.pin-number{font-family:Calibri,sans-serif;font-size:14px;font-weight:700;line-height:1}.pin.category-pin.hotel-pin{border-radius:10px}
