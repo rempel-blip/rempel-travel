@@ -50,3 +50,5 @@ body,button,input,select,textarea,h1,h2,h3,h4,.hero h1,.leaflet-container,.leafl
 
 /* Sixteen sunbeams clipped by the existing landscape silhouette. */
 .landscape .sun{z-index:0}.landscape .sun::before{content:"";position:absolute;inset:-900px;background:repeating-conic-gradient(from -5.625deg,#bd523d 0deg 11.25deg,transparent 11.25deg 22.5deg);opacity:.24;pointer-events:none}.landscape .mountain{z-index:1}.landscape .landscape-caption{z-index:2}
+
+.travel-guard{padding:20px;margin:20px 0;background:#e9ede4;border:1px solid #bec9bf;border-radius:12px;font-family:Calibri,sans-serif;overflow-wrap:anywhere}.travel-guard details{margin-top:16px}.travel-guard li{margin:10px 0}.guard-actions{display:flex;flex-wrap:wrap;gap:10px}.guard-link{display:inline-block;padding:12px;border:1px solid #bec9bf;border-radius:8px}.travel-guard #criticalStatus{padding:12px;border-left:4px solid #bd4f38;margin-bottom:12px}

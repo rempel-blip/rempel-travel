@@ -1,8 +1,9 @@
-import {dayAnchor,hotelEndpoints,hotelStop,pointFor,plannedMode,baseDayOrder,arrangeDay,dayGroups,periodLabel,improveSegment,mergeTransitOrder} from './dayplan.mjs?v=75';
+import {dayAnchor,hotelEndpoints,hotelStop,pointFor,plannedMode,baseDayOrder,arrangeDay,dayGroups,periodLabel,improveSegment,mergeTransitOrder} from './dayplan.mjs?v=78';
+import {REVISION,FINAL_ORDERS} from './final-revision.mjs?v=78';
 export const JOURNEY_MODES={walking:'Пешком',subway:'Пешком + метро',transit:'Пешком + транспорт',taxi:'Такси',driving:'Авто'};
 export function cleanJourney(value={},places=[],days=[]){
  const v=value&&typeof value==='object'?value:{},ids=new Set(places.map(p=>p.id)),dates=new Set(days.map(d=>d.date));
- const result={orders:{},included:{},pinned:{},modes:{},skipped:{},visits:{},following:{},periods:{}};
+ const result={revision:REVISION,archivedOrders:v.archivedOrders||{},orders:{},included:{},pinned:{},modes:{},skipped:{},visits:{},following:{},periods:{}};
  for(const [date,order]of Object.entries(v.orders||{}))if(dates.has(date)&&Array.isArray(order))result.orders[date]=[...new Set(order.filter(id=>places.some(p=>p.id===id&&(p.date===date||p.visitDates?.includes(date)))))];
  if(places.some(p=>p.id==='sumidaPark10')&&!v.orders?.['2026-12-10']?.includes('sumidaPark10'))delete result.orders['2026-12-10'];
  for(const name of ['included','pinned'])for(const [id,x]of Object.entries(v[name]||{}))if(ids.has(id)&&typeof x==='boolean')result[name][id]=x;
@@ -13,10 +14,11 @@ export function cleanJourney(value={},places=[],days=[]){
  for(const [id,key]of Object.entries(v.periods||{}))if(ids.has(id)&&typeof key==='string'&&key.length<100)result.periods[id]=key;
  for(const p of places)if(p.transportNode&&!(p.id in result.pinned))result.pinned[p.id]=true;
  for(const [date,order]of Object.entries(result.orders)){const base=arrangeDay(baseDayOrder(places,date),result),merged=mergeTransitOrder(base,order);if(base.filter(p=>!p.catalogSuggestion).some((p,i)=>(dayAnchor(p))&&merged.filter(id=>!base.find(q=>q.id===id)?.catalogSuggestion)[i]!==p.id))delete result.orders[date];else result.orders[date]=merged;}
+ if(v.revision!==REVISION){result.archivedOrders={...result.archivedOrders,...result.orders};for(const [date,ids]of Object.entries(FINAL_ORDERS))result.orders[date]=ids.filter(id=>places.some(p=>p.id===id&&(p.date===date||p.visitDates?.includes(date))));}
  return result;
 }
 export function journeyDay(places,date,j){const list=baseDayOrder(places,date),order=mergeTransitOrder(list,j.orders[date]||[]);return arrangeDay([...list].sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id)),j);}
-export function journeyIncluded(p,j,priority){if(p.networkInactive||p.shopSkipped)return false;if(dayAnchor(p))return true;if(['otagi','gcans'].includes(p.id)&&priority==='main')return true;return j.included[p.id]??p.routeDefault??(priority!=='reserve');}
+export function journeyIncluded(p,j,priority){if(p.networkInactive||p.shopSkipped)return false;if(dayAnchor(p))return true;if(['otagi','gcans'].includes(p.id)&&priority==='main'&&!p.finalOptional)return true;return j.included[p.id]??p.routeDefault??(priority!=='reserve');}
 export function journeyLocked(p,j){return !!dayAnchor(p)||!!j.pinned[p.id];}
 export function journeyPending(list,j,visited,priority){return list.filter(p=>journeyIncluded(p,j,priority(p))&&!visited[p.id]&&!j.skipped[p.date+'|'+p.id]);}
 export function journeyDistance(a,b){const rad=x=>x*Math.PI/180,dlat=rad(b[0]-a[0]),dlon=rad(b[1]-a[1]);const h=Math.sin(dlat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dlon/2)**2;return 6371000*2*Math.atan2(Math.sqrt(h),Math.sqrt(Math.max(0,1-h)));}

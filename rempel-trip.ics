@@ -1,0 +1,441 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//REMPEL TRAVEL//Trip 2026//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:REMPEL TRAVEL · важные отправления
+X-PUBLISHED-TTL:PT1H
+BEGIN:VEVENT
+UID:svo-arrive@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261128T171500Z
+DTEND:20261128T173000Z
+SUMMARY:Быть в SVO за 3 часа до CZ656
+DESCRIPTION:Плановый запас\; терминал\, путь и
+  окончание регистрации сверить по биле
+ ту. Все времена учитывают местный часо
+ вой пояс. Плановый ориентир\, не подтве
+ рждённое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Быть в SVO за 3 часа до CZ656
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Быть в SVO за 3 часа до CZ656
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cz656@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261128T201500Z
+DTEND:20261128T203000Z
+SUMMARY:Вылет CZ656 · SVO → CAN
+DESCRIPTION: Все времена учитывают местный ч
+ асовой пояс. По сохранённым билетам / п
+ одтверждению.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Вылет CZ656 · SVO → CAN
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Вылет CZ656 · SVO → CAN
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:can-return@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261129T224000Z
+DTEND:20261129T225500Z
+SUMMARY:Быть в CAN T2 · получить оставленный б
+ агаж
+DESCRIPTION:Целевое прибытие\, не время перво
+ го метро. Если метро не обеспечивает за
+ пас — такси раньше. Все времена учитыв
+ ают местный часовой пояс. Плановый ори
+ ентир\, не подтверждённое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Быть в CAN T2 · получить оставленны
+ й багаж
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Быть в CAN T2 · получить оставленны
+ й багаж
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cz389@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261130T014000Z
+DTEND:20261130T015500Z
+SUMMARY:Вылет CZ389 · CAN → KIX
+DESCRIPTION: Все времена учитывают местный ч
+ асовой пояс. По сохранённым билетам / п
+ одтверждению.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Вылет CZ389 · CAN → KIX
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Вылет CZ389 · CAN → KIX
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:shuttle-meeting@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261205T023500Z
+DTEND:20261205T025000Z
+SUMMARY:Сбор у статуи West Exit Odawara
+DESCRIPTION:Крайний сбор\, подтверждён отеле
+ м. Шаттл отправляется 11:45. Все времена у
+ читывают местный часовой пояс. По сохр
+ анённым билетам / подтверждению.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Сбор у статуи West Exit Odawara
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Сбор у статуи West Exit Odawara
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:shuttle@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261205T024500Z
+DTEND:20261205T030000Z
+SUMMARY:Отправление Prince Hotels Shuttle → Ryuguden
+DESCRIPTION: Все времена учитывают местный ч
+ асовой пояс. По сохранённым билетам / п
+ одтверждению.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Отправление Prince Hotels Shuttle → Ryuguden
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Отправление Prince Hotels Shuttle → Ryuguden
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:onsen@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261205T210000Z
+DTEND:20261205T211500Z
+SUMMARY:Начало онсэна Ryuguden · к рассвету
+DESCRIPTION:Доступ в раннее время уточнить у 
+ отеля. Все времена учитывают местный ч
+ асовой пояс. Плановый ориентир\, не под
+ тверждённое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Начало онсэна Ryuguden · к рассвету
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Начало онсэна Ryuguden · к рассвету
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sky@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261207T060000Z
+DTEND:20261207T061500Z
+SUMMARY:Shibuya Sky · вход 15:00–15:20
+DESCRIPTION:Фиксированное окно из вашего пла
+ на. Сверить наличие билета. Все времена
+  учитывают местный часовой пояс. Плано
+ вый ориентир\, не подтверждённое распи
+ сание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Shibuya Sky · вход 15:00–15:20
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Shibuya Sky · вход 15:00–15:20
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hotel-luggage@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261210T014500Z
+DTEND:20261210T020000Z
+SUMMARY:Вернуться в Tourist за багажом
+DESCRIPTION:Если задержались — прекратить м
+ енее приоритетные посещения и идти в о
+ тель. Все времена учитывают местный ча
+ совой пояс. Плановый ориентир\, не подт
+ верждённое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Вернуться в Tourist за багажом
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Вернуться в Tourist за багажом
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hotel-depart@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261210T020000Z
+DTEND:20261210T021500Z
+SUMMARY:Выйти из Tourist → Akihabara → Hamamatsucho → Haned
+ a T3
+DESCRIPTION:Получить весь багаж. Цель аэропо
+ рт 12:00–12:15\, Tax Free до сдачи багажа. Все вр
+ емена учитывают местный часовой пояс. 
+ Плановый ориентир\, не подтверждённое 
+ расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Выйти из Tourist → Akihabara → Hamamatsucho → H
+ aneda T3
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Выйти из Tourist → Akihabara → Hamamatsucho → H
+ aneda T3
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:haneda-arrive@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261210T030000Z
+DTEND:20261210T031500Z
+SUMMARY:Haneda T3 · Tax Free до сдачи багажа
+DESCRIPTION:План прибытия 12:00–12:15. Начать там
+ оженное подтверждение\, резерв минимум
+  45 минут. Все времена учитывают местный
+  часовой пояс. Плановый ориентир\, не по
+ дтверждённое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Haneda T3 · Tax Free до сдачи багажа
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Haneda T3 · Tax Free до сдачи багажа
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cz648@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261210T064000Z
+DTEND:20261210T065500Z
+SUMMARY:Вылет CZ648 · HND T3 → PKX
+DESCRIPTION:Прилёт PKX 18:50\, местное время Кита
+ я. Все времена учитывают местный часов
+ ой пояс. По сохранённым билетам / подтв
+ ерждению.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Вылет CZ648 · HND T3 → PKX
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Вылет CZ648 · HND T3 → PKX
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jingshan-ticket@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261210T040000Z
+DTEND:20261210T041500Z
+SUMMARY:Проверить билет Цзиншаня на 11 дека
+ бря
+DESCRIPTION:Онлайн через Visiting Beijing Parks / 畅游公
+ 园. Альтернатива — касса с паспортом\; +8
+ 6-10-64038098. Не откладывать вопрос на ранне
+ е утро. Все времена учитывают местный ч
+ асовой пояс. Плановый ориентир\, не под
+ тверждённое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Проверить билет Цзиншаня на 11 де
+ кабря
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Проверить билет Цзиншаня на 11 де
+ кабря
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:beijing-wake@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261210T210000Z
+DTEND:20261210T211500Z
+SUMMARY:Подъём · Цзиншань и вылет в Москву
+DESCRIPTION:Поставить также обычный будильн
+ ик телефона. Все времена учитывают мес
+ тный часовой пояс. Плановый ориентир\, 
+ не подтверждённое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Подъём · Цзиншань и вылет в Москв
+ у
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Подъём · Цзиншань и вылет в Москв
+ у
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:beijing-spa@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261210T220000Z
+DTEND:20261210T221500Z
+SUMMARY:Выйти из SPA → Цзиншань
+DESCRIPTION:Первое метро и станцию от выбран
+ ного SPA проверить заранее. Все времена 
+ учитывают местный часовой пояс. Планов
+ ый ориентир\, не подтверждённое распис
+ ание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Выйти из SPA → Цзиншань
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Выйти из SPA → Цзиншань
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:beijing-depart@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261211T003000Z
+DTEND:20261211T004500Z
+SUMMARY:Покинуть район Цзиншаня → PKX
+DESCRIPTION:Цель 10:00–10:30\; учесть получение б
+ агажа. Это время начала пути\, не отправ
+ ление поезда. Все времена учитывают ме
+ стный часовой пояс. Плановый ориентир\,
+  не подтверждённое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Покинуть район Цзиншаня → PKX
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Покинуть район Цзиншаня → PKX
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pkx-arrive@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261211T020000Z
+DTEND:20261211T021500Z
+SUMMARY:Быть в PKX · багаж и регистрация CZ341
+DESCRIPTION: Все времена учитывают местный ч
+ асовой пояс. Плановый ориентир\, не под
+ тверждённое расписание.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Быть в PKX · багаж и регистрация CZ34
+ 1
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Быть в PKX · багаж и регистрация CZ34
+ 1
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cz341@rempel-travel
+DTSTAMP:20261128T090000Z
+SEQUENCE:1
+DTSTART:20261211T050000Z
+DTEND:20261211T051500Z
+SUMMARY:Вылет CZ341 · PKX → SVO
+DESCRIPTION:Прилёт SVO 16:40\, местное время Моск
+ вы. Все времена учитывают местный часо
+ вой пояс. По сохранённым билетам / подт
+ верждению.
+URL:https://rempel-blip.github.io/rempel-travel/
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Вылет CZ341 · PKX → SVO
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Вылет CZ341 · PKX → SVO
+END:VALARM
+END:VEVENT
+END:VCALENDAR

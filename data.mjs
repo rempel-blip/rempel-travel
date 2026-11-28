@@ -1,3 +1,4 @@
+import {revisePlaces} from './final-revision.mjs?v=78';
 import {tokyoNodePlace} from './catalog-additions.mjs?v=67';
 import {artSuppliesPlaces} from './art-supplies.mjs?v=67';
 import {onShopPlaces,shopEnhancements,shopOnDate} from './shop-networks.mjs?v=67';
@@ -464,7 +465,7 @@ const tokyoAdditions=[
 ];
 
 import {catalogExtraPlaces,catalogLinks} from './catalog.mjs?v=75';
-export const days=[
+const priorDays=[
 ['2026-11-29','Гуанчжоу','Пересадка и вечер у реки','CN','guangzhou','Ночёвка в SPA не подтверждена. Ocean Palace — только после проверки работы.'],
 ['2026-11-30','Осака','Первый вечер в Японии','JP','osaka','Из Гуанчжоу в Осаку. Прилёт KIX 14:10 — из истории, сверить билет.'],
 ['2026-12-01','Омихатиман → Нара','La Collina, олени и вечерний свет','JP','nara','Ранний старт. Сначала La Collina, затем Нара; отправления транспорта не подтверждены.'],
@@ -563,7 +564,7 @@ const raw=[
 ['jingshan',12,'Jingshan Park Beijing','Панорамы','main','Фаворит для рассвета. Уточнить ранний вход и предварительную запись для иностранцев.','北京景山公园'],
 ['pkxReturn',12,'Beijing Daxing International Airport','Транспорт','main','Цель — в аэропорту к 10:00–10:30, вылет 13:00 по истории.','北京大兴国际机场']
 ];
-export const basePlaces=raw.map(([id,day,name,category,priority,note,local='',time=''])=>({id,date:days[day].date,name,category,priority,note,query:local||name,local,time,country:days[day].country,city:days[day].city,...(id==='sensoji'?{visitDates:['2026-12-10']}: {})}));
+export const basePlaces=raw.map(([id,day,name,category,priority,note,local='',time=''])=>({id,date:priorDays[day].date,name,category,priority,note,query:local||name,local,time,country:priorDays[day].country,city:priorDays[day].city,...(id==='sensoji'?{visitDates:['2026-12-10']}: {})}));
 const watamiBranches=[{id:'watamiUmeda',date:'2026-12-02',name:'Yakiniku no Watami · Умеда Chayamachi',local:'焼肉の和民 梅田茶屋町店 大阪府大阪市北区茶屋町2-16',mapLabel:'У',note:'Вариант ужина: Умеда Chayamachi, 2-16 Chayamachi, E-Square Chayamachi, 4F. Бронирование не подтверждено.'},{id:'watamiNamba3',date:'2026-12-03',name:'Yakiniku no Watami · Намба',local:'焼肉の和民 なんば店 大阪府大阪市中央区難波千日前12-30',mapLabel:'Н',note:'Вариант ужина в Осаке. Основной день проходит в Киото: посещение потребует отдельной поездки в Осаку и возвращения. Бронирование не подтверждено.'},{id:'watamiUmeda3',date:'2026-12-03',name:'Yakiniku no Watami · Умеда Chayamachi',local:'焼肉の和民 梅田茶屋町店 大阪府大阪市北区茶屋町2-16',mapLabel:'У',note:'Вариант ужина в Осаке. Основной день проходит в Киото: посещение потребует отдельной поездки в Осаку и возвращения. Бронирование не подтверждено.'}].map(p=>({...p,category:'Еда',priority:'optional',query:p.local,time:'',country:'JP',city:'Осака',routeDefault:false,candidateGroup:'watami'}));
 const transitStops=[{"id":"ofuna6","date":"2026-12-06","name":"Ōfuna Station · пересадка в Камакуру","city":"Офуна","country":"JP","category":"Транспорт","priority":"main","query":"Ofuna Station Japan","local":"大船駅","time":"","note":"Рабочая железнодорожная схема: от Одавары по JR Tokaido до Ofuna, затем в сторону Камакуры по JR Yokosuka. Конкретные поезда и время пересадки проверить в навигации.","transportNode":true,"coordinateSource":"ofunaStation","transitAfter":"odawara6"},
   {
@@ -913,8 +914,11 @@ const dec10WalkPlaces=[
   }
 ];
 const existingPlaces=[...basePlaces.map(p=>({...p,...(p.id==='watami'?{routeDefault:false,candidateGroup:'watami',mapLabel:'Н'}:{}),city:catalogLinks.find(x=>x.placeId===p.id)?.city||(p.date==='2026-12-01'?(p.id==='collina'?'Омихатиман':'Нара'):p.date==='2026-12-06'?(p.id==='ryuguden'?'Хаконе':'Камакура'):p.date==='2026-12-10'||p.date==='2026-12-11'?'Пекин':p.id==='gcans'?'Касукабе':p.city),sourceIds:catalogLinks.filter(x=>x.placeId===p.id).map(x=>x.sourceId),sourceNames:catalogLinks.filter(x=>x.placeId===p.id).map(x=>x.name)})),...catalogExtraPlaces,...watamiBranches,...tokyoAdditions,...transitStops,...dec10WalkPlaces];
-export const places=[...existingPlaces.map(p=>catalogEnhancements[p.id]?{...p,...catalogEnhancements[p.id]}:p),...newCatalogPlaces,tokyoNodePlace,...flowerMountainPlaces,...hashiKyotoPlaces.filter(p=>p.id!=='catalog-p52'),...onShopPlaces,...artSuppliesPlaces].map(p=>p.id==='catalog-p52'?{...p,...hashiKyotoPlaces.find(q=>q.id===p.id)}:p.id==='hashi'?{...p,networkGroup:'hashilab',networkName:'HASHI LAB'}:p).map(p=>shopEnhancements[p.id]?{...p,...shopEnhancements[p.id]}:p);
-export function priorityFor(p,variant){return variant==='B'&&['otagi','gcans'].includes(p.id)?'main':p.priority;}
+const priorPlaces=[...existingPlaces.map(p=>catalogEnhancements[p.id]?{...p,...catalogEnhancements[p.id]}:p),...newCatalogPlaces,tokyoNodePlace,...flowerMountainPlaces,...hashiKyotoPlaces.filter(p=>p.id!=='catalog-p52'),...onShopPlaces,...artSuppliesPlaces].map(p=>p.id==='catalog-p52'?{...p,...hashiKyotoPlaces.find(q=>q.id===p.id)}:p.id==='hashi'?{...p,networkGroup:'hashilab',networkName:'HASHI LAB'}:p).map(p=>shopEnhancements[p.id]?{...p,...shopEnhancements[p.id]}:p);
+export const places=revisePlaces(priorPlaces);
+export const days=[{date:'2026-11-28',city:'Москва → Гуанчжоу',title:'Начало поездки · CZ656',country:'RU',geo:'svo',note:'23:15 вылет из SVO; CAN 29 ноября 13:30 по местному времени. Терминал вылета уточнить по билету.'},...priorDays];
+export function priorityFor(p,variant){if(variant==='B'&&['otagi','gcans'].includes(p.id)&&!p.finalOptional)return 'main';if(!p.priorityOverride&&p.priority===p.catalogInitialPriority){const tier={'Обязательно посетить':'main','Нужно посетить':'needed','Очень желательно':'desirable','Если укладывается в маршрут':'optional','Возможно посетить':'possible'}[p.priorityLabel];if(tier)return tier;}return p.priority;}
 export function placesForView(all,view){return all.filter(p=>view==='archive'?p.archived:!p.archived&&(view==='catalog'||(view==='reserve'?!p.date:shopOnDate(p,view))));}
 export function filterPlaces(all,{date='',category='',priority='',status='',query='',variant='A',visited={},purchases={},shopSkips={},network='',city=''}={}){return all.filter(p=>(!date||shopOnDate(p,date))&&(!city||p.city===city)&&(!network||p.networkGroup===network)&&(!category||(p.categories||[p.category]).includes(category))&&(!priority||priorityFor(p,variant)===priority)&&(!status||(status==='visited'?visited[p.id]:status==='skipped'?shopSkips[p.id]:!visited[p.id]&&!networkInactive(p,purchases,visited)&&!shopSkips[p.id]))&&(!query||`${p.name} ${p.note} ${p.local} ${p.city||''} ${(p.sourceNames||[]).join(' ')}`.toLowerCase().includes(query.toLowerCase())));}
 export function linksFor(p,mode='transit',origin=''){const q=encodeURIComponent(p.query);return {google:`https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=${mode}${origin?'&origin='+encodeURIComponent(origin):''}`,apple:`https://maps.apple.com/?daddr=${q}&dirflg=${mode==='walking'?'w':'r'}${origin?'&saddr='+encodeURIComponent(origin):''}`,amap:`https://uri.amap.com/search?keyword=${q}&city=${p.country==='CN'?(p.city==='Пекин'?'北京':p.city==='Гуанчжоу'?'广州':p.city==='Альтернативный транзит'?'':p.date<'2026-12-01'?'广州':'北京'):''}&callnative=1`};}
+

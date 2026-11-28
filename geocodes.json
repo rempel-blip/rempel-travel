@@ -6035,5 +6035,783 @@
         ]
       }
     }
+  },
+  "svo": {
+    "query": "Sheremetyevo Airport",
+    "source": "https://github.com/datasets/airport-codes",
+    "retrieved": "2026-11-22",
+    "precision": "Опорная точка аэропорта OurAirports, терминал не подтверждён.",
+    "feature": {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.386677,
+          55.977486
+        ]
+      },
+      "properties": {
+        "name": "Sheremetyevo Airport",
+        "sourceURL": "https://github.com/datasets/airport-codes"
+      }
+    }
+  },
+  "svoDeparture28": {
+    "query": "Sheremetyevo Airport",
+    "source": "https://github.com/datasets/airport-codes",
+    "retrieved": "2026-11-22",
+    "precision": "Ориентир: svo. Вылет по маршрут-квитанции 23:15, прилёт CAN T2 29 ноября в 13:30. Терминал вылета и транспорт до SVO уточнить по билету. План прибытия в SVO к 20:15. Не проверенный вход.",
+    "feature": {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.386677,
+          55.977486
+        ]
+      },
+      "properties": {
+        "name": "Sheremetyevo Airport",
+        "sourceURL": "https://github.com/datasets/airport-codes"
+      }
+    }
+  },
+  "canStorage29": {
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "sourceURL": "https://en.wikipedia.org/wiki/Guangzhou_Baiyun_International_Airport"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.29889,
+          23.3925
+        ]
+      }
+    },
+    "source": "https://en.wikipedia.org/wiki/Guangzhou_Baiyun_International_Airport",
+    "retrieved": "2026-11-17",
+    "precision": "Ориентир: can. На карте — аэропорт, НЕ точный вход камеры хранения. Сначала выяснить сквозную регистрацию багажа и часы выдачи; точное помещение и график не подтверждены. Не проверенный вход.",
+    "query": "Guangzhou Baiyun Airport Terminal 2 luggage storage"
+  },
+  "canReturn30": {
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "sourceURL": "https://en.wikipedia.org/wiki/Guangzhou_Baiyun_International_Airport"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.29889,
+          23.3925
+        ]
+      }
+    },
+    "source": "https://en.wikipedia.org/wiki/Guangzhou_Baiyun_International_Airport",
+    "retrieved": "2026-11-17",
+    "precision": "Ориентир: can. Цель 06:40–07:00, вылет 09:40. Первое метро из конкретного SPA ещё НЕ подтверждено. Если прибытие позже безопасной цели — выезд раньше на такси. Не ждать рассвет в городе. Не проверенный вход.",
+    "query": "Guangzhou Baiyun Airport Terminal 2"
+  },
+  "collinaBus1": {
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "sourceURL": "https://wowith.com/areas/japan/shiga/omihachiman/articles/la_collina_omihachiman_shiga"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.0913848,
+          35.1488952
+        ]
+      }
+    },
+    "source": "https://wowith.com/areas/japan/shiga/omihachiman/articles/la_collina_omihachiman_shiga",
+    "retrieved": "2026-11-17",
+    "precision": "Ориентир: collina. На карте — комплекс La Collina. Точная остановка, номер рейса и расписание требуют проверки у оператора автобуса; точка не выдается за проверенную остановку. Не проверенный вход.",
+    "query": "La Collina Omihachiman"
+  },
+  "kyotoRail3": {
+    "query": "Kyoto Station",
+    "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E4%BA%AC%E9%83%BD%E9%A7%85&limit=3&addressdetails=1&countrycodes=jp",
+    "retrieved": "2026-11-21",
+    "precision": "Ориентир: kyotoStation5. Добавлено по итоговому заданию 28.11.2026. Время — плановый ориентир, не подтверждённое расписание. Не проверенный вход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "name": "京都",
+        "osm_type": "node",
+        "osm_id": 3340028686,
+        "countrycode": "JP",
+        "display_name": "京都, 901, 東塩小路町, 下京区, 京都市, 京都府, 600-8216, 日本",
+        "sourceURL": "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E4%BA%AC%E9%83%BD%E9%A7%85&limit=3&addressdetails=1&countrycodes=jp"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7576627,
+          34.9847375
+        ]
+      }
+    },
+    "transportAlias": "kyotoStation"
+  },
+  "sunriseHotel7": {
+    "source": "https://www.navitime.co.jp/poi?spot=01140-RK177966",
+    "retrieved": "2026-11-21",
+    "precision": "Ориентир: ninehours. Альтернатива Хидзирибаси без утреннего переезда; доступ в панорамную зону и обзор на восток уточнить у отеля. Не проверенный вход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "name": "ナインアワーズ水道橋",
+        "sourceURL": "https://www.navitime.co.jp/poi?spot=01140-RK177966"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.750949,
+          35.701709
+        ]
+      }
+    },
+    "query": "nine hours Suidobashi"
+  },
+  "baggageCheck7": {
+    "source": "https://www.tourist-hotel.com/akihabara/en/",
+    "retrieved": "2026-11-21",
+    "precision": "Ориентир: tourist. Перед прогулкой проверить доставку Yamato и целостность багажа. Факт доставки не подтверждён приложением. Не проверенный вход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "name": "THE TOURIST HOTEL & Cafe AKIHABARA",
+        "sourceURL": "https://www.tourist-hotel.com/akihabara/en/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7772657,
+          35.7008418
+        ]
+      }
+    },
+    "query": "The Tourist Hotel Cafe Akihabara"
+  },
+  "aoyama7": {
+    "query": "Aoyama Tokyo",
+    "source": "https://nominatim.openstreetmap.org/search?q=SunnyHills+Minami+Aoyama+Tokyo&format=jsonv2&limit=3&countrycodes=jp&addressdetails=1",
+    "retrieved": "2026-11-22",
+    "precision": "Ориентир: sunnyHills. Ориентир района — существующая точка SunnyHills; не точные координаты всего района. Не проверенный вход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "name": "サニーヒルズ",
+        "display_name": "サニーヒルズ, 20, 南青山三丁目, 南青山, 港区, 東京都, 107-0062, 日本",
+        "osm_type": "way",
+        "osm_id": 140013167,
+        "sourceURL": "https://nominatim.openstreetmap.org/search?q=SunnyHills+Minami+Aoyama+Tokyo&format=jsonv2&limit=3&countrycodes=jp&addressdetails=1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7162145,
+          35.6657055
+        ]
+      }
+    }
+  },
+  "marunouchi8": {
+    "query": "Marunouchi Tokyo",
+    "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Tokyo+Station+Marunouchi+Tokyo&limit=3&addressdetails=1&countrycodes=jp",
+    "retrieved": "2026-11-21",
+    "precision": "Ориентир: catalog-p95. Добавлено по итоговому заданию 28.11.2026. Время — плановый ориентир, не подтверждённое расписание. Не проверенный вход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "name": "東京駅丸の内駅舎",
+        "osm_type": "relation",
+        "osm_id": 4856156,
+        "countrycode": "JP",
+        "display_name": "東京駅丸の内駅舎, 1, 丸の内一丁目, 丸の内, 千代田区, 東京都, 100-0005, 日本",
+        "sourceURL": "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Tokyo+Station+Marunouchi+Tokyo&limit=3&addressdetails=1&countrycodes=jp"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7659765,
+          35.6811505
+        ]
+      }
+    }
+  },
+  "imperialMoat9": {
+    "query": "Tokyo Imperial Palace moat",
+    "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E7%9A%87%E5%B1%85&limit=3&addressdetails=1&countrycodes=jp",
+    "retrieved": "2026-11-21",
+    "precision": "Ориентир: catalog-p96. Альтернатива Shibaura при плохой погоде, без обещания хорошей видимости. Выбрать вручную; если погода опасная, остаться в отеле. Не проверенный вход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "name": "皇居",
+        "osm_type": "way",
+        "osm_id": 534754971,
+        "countrycode": "JP",
+        "display_name": "皇居, 1, 千代田, 千代田区, 東京都, 100-0001, 日本",
+        "sourceURL": "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E7%9A%87%E5%B1%85&limit=3&addressdetails=1&countrycodes=jp"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7506859,
+          35.6838467
+        ]
+      }
+    }
+  },
+  "hermesEvening9": {
+    "source": "https://www.google.com/maps/place/Maison+Herm%C3%A8s+Le+Forum/@35.6719693,139.7633669,17z/data=!3m1!4b1!4m6!3m5!1s0x60188be5ee78a87f:0xddb7bfc606c53aaa!8m2!3d35.6719693!4d139.7633669!16s%2Fm%2F0hn9w98?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "retrieved": "2026-11-21",
+    "precision": "Ориентир: catalog-p90. Отдельная обязательная отметка вечернего осмотра фасада. Дневная отметка 8 декабря её не закрывает. Внутреннее посещение зависит от часов и экспозиции. Не проверенный вход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "name": "Maison Hermès Le Forum",
+        "sourceURL": "https://www.google.com/maps/place/Maison+Herm%C3%A8s+Le+Forum/@35.6719693,139.7633669,17z/data=!3m1!4b1!4m6!3m5!1s0x60188be5ee78a87f:0xddb7bfc606c53aaa!8m2!3d35.6719693!4d139.7633669!16s%2Fm%2F0hn9w98?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7633669,
+          35.6719693
+        ]
+      }
+    },
+    "query": "Maison Hermes Ginza Tokyo"
+  },
+  "pkxStorage10": {
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "sourceURL": "https://en.wikipedia.org/wiki/Beijing_Daxing_International_Airport"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.41056,
+          39.50917
+        ]
+      }
+    },
+    "source": "https://en.wikipedia.org/wiki/Beijing_Daxing_International_Airport",
+    "retrieved": "2026-11-17",
+    "precision": "Ориентир: pkx. Маркер аэропорта, не подтверждённое положение стойки хранения. Проверить часы возврата утром и сохранить квитанцию. Не проверенный вход.",
+    "query": "Beijing Daxing airport luggage storage"
+  },
+  "airportExpress10": {
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "sourceURL": "https://en.wikipedia.org/wiki/Beijing_Daxing_International_Airport"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.41056,
+          39.50917
+        ]
+      }
+    },
+    "source": "https://en.wikipedia.org/wiki/Beijing_Daxing_International_Airport",
+    "retrieved": "2026-11-17",
+    "precision": "Ориентир: pkx. Добавлено по итоговому заданию 28.11.2026. Время — плановый ориентир, не подтверждённое расписание. Не проверенный вход.",
+    "query": "大兴机场站"
+  },
+  "spaExit11": {
+    "source": "https://www.google.com/maps/place/9+Guang+Qu+Men+Wai+Da+Jie,+Chao+Yang+Qu,+Bei+Jing+Shi,+%D0%9A%D0%B8%D1%82%D0%B0%D0%B9,+100021/@39.89413,116.45609,17z/data=!3m1!4b1!4m6!3m5!1s0x35f1ad72969ce347:0xc5548e1770685586!8m2!3d39.89413!4d116.45609!16s%2Fg%2F11f9_jkj5m?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "retrieved": "2026-11-21",
+    "precision": "Ориентир: shuiku. Подъём 05:00, выход около 06:00. Ночёвка, ранний выход и маршрут первого метро требуют подтверждения. Не проверенный вход.",
+    "originalCoordinates": [
+      116.45609,
+      39.89413
+    ],
+    "originalCoordinateSystem": "GCJ-02",
+    "coordinateSystem": "WGS-84",
+    "conversion": "approximate inverse GCJ-02",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "name": "9 Guang Qu Men Wai Da Jie",
+        "sourceURL": "https://www.google.com/maps/place/9+Guang+Qu+Men+Wai+Da+Jie,+Chao+Yang+Qu,+Bei+Jing+Shi,+%D0%9A%D0%B8%D1%82%D0%B0%D0%B9,+100021/@39.89413,116.45609,17z/data=!3m1!4b1!4m6!3m5!1s0x35f1ad72969ce347:0xc5548e1770685586!8m2!3d39.89413!4d116.45609!16s%2Fg%2F11f9_jkj5m?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.44993109679932,
+          39.89278911680967
+        ]
+      }
+    },
+    "query": "Shuiku Shuangjing Beijing"
+  },
+  "airportNorth29": {
+    "query": "机场北站 广州",
+    "source": "https://www.openstreetmap.org/way/532715541",
+    "retrieved": "2026-11-28",
+    "precision": "Совпадение названия и города проверено по Nominatim/OSM. Ориентир объекта, не платформа и не проверенный вход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "place_id": 236106371,
+        "osm_type": "way",
+        "osm_id": 532715541,
+        "place_rank": 30,
+        "category": "building",
+        "type": "train_station",
+        "importance": 0.41615108812713025,
+        "addresstype": "building",
+        "name": "机场北",
+        "display_name": "机场北, 二号航站楼隧道, 花东镇, 花都区, 广州市, 广东省, 510470, 中国",
+        "sourceURL": "https://www.openstreetmap.org/way/532715541"
+      },
+      "bbox": [
+        113.2994251,
+        23.3974161,
+        113.2998884,
+        23.3985279
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.2996364,
+          23.397898
+        ]
+      }
+    }
+  },
+  "osakaRail1": {
+    "query": "Osaka Station",
+    "source": "https://www.openstreetmap.org/relation/17915329",
+    "retrieved": "2026-11-28",
+    "precision": "Совпадение названия и города проверено по Nominatim/OSM. Ориентир объекта, не платформа и не проверенный вход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "place_id": 269378535,
+        "osm_type": "relation",
+        "osm_id": 17915329,
+        "place_rank": 30,
+        "category": "building",
+        "type": "train_station",
+        "importance": 0.00006113450827797387,
+        "addresstype": "building",
+        "name": "大阪駅",
+        "display_name": "大阪駅, 水の路, 梅田三丁目, 北区, 大阪市, 大阪府, 530-8558, 日本",
+        "sourceURL": "https://www.openstreetmap.org/relation/17915329"
+      },
+      "bbox": [
+        135.4934014,
+        34.700924,
+        135.4976192,
+        34.703755
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.4961773,
+          34.7025087
+        ]
+      }
+    }
+  },
+  "omiRail1": {
+    "query": "Omihachiman Station",
+    "source": "https://www.openstreetmap.org/node/6437391509",
+    "retrieved": "2026-11-28",
+    "precision": "Совпадение названия и города проверено по Nominatim/OSM. Ориентир объекта, не платформа и не проверенный вход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "place_id": 266380496,
+        "osm_type": "node",
+        "osm_id": 6437391509,
+        "place_rank": 30,
+        "category": "railway",
+        "type": "station",
+        "importance": 0.40893382561531794,
+        "addresstype": "railway",
+        "name": "近江八幡",
+        "display_name": "近江八幡, ぶーめらん通り, 鷹飼町南三丁目, 白鳥町, 近江八幡, 近江八幡市, 滋賀県, 523-8501, 日本",
+        "sourceURL": "https://www.openstreetmap.org/node/6437391509"
+      },
+      "bbox": [
+        136.0978439,
+        35.1178067,
+        136.1078439,
+        35.1278067
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.1028439,
+          35.1228067
+        ]
+      }
+    }
+  },
+  "naraRail1": {
+    "query": "Nara Station",
+    "source": "https://www.openstreetmap.org/node/267336809",
+    "retrieved": "2026-11-28",
+    "precision": "Совпадение названия и города проверено по Nominatim/OSM. Ориентир объекта, не платформа и не проверенный вход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "place_id": 268483882,
+        "osm_type": "node",
+        "osm_id": 267336809,
+        "place_rank": 30,
+        "category": "railway",
+        "type": "station",
+        "importance": 0.46789104238897167,
+        "addresstype": "railway",
+        "name": "奈良",
+        "display_name": "奈良, 三条通り, 油阪地方町, 奈良市, 奈良県, 630-8122, 日本",
+        "sourceURL": "https://www.openstreetmap.org/node/267336809"
+      },
+      "bbox": [
+        135.8139414,
+        34.6758117,
+        135.8239414,
+        34.6858117
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.8189414,
+          34.6808117
+        ]
+      }
+    }
+  },
+  "osakaRail3": {
+    "query": "Osaka Station",
+    "source": "https://www.openstreetmap.org/relation/17915329",
+    "retrieved": "2026-11-28",
+    "precision": "Совпадение названия и города проверено по Nominatim/OSM. Ориентир объекта, не платформа и не проверенный вход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "place_id": 269378535,
+        "osm_type": "relation",
+        "osm_id": 17915329,
+        "place_rank": 30,
+        "category": "building",
+        "type": "train_station",
+        "importance": 0.00006113450827797387,
+        "addresstype": "building",
+        "name": "大阪駅",
+        "display_name": "大阪駅, 水の路, 梅田三丁目, 北区, 大阪市, 大阪府, 530-8558, 日本",
+        "sourceURL": "https://www.openstreetmap.org/relation/17915329"
+      },
+      "bbox": [
+        135.4934014,
+        34.700924,
+        135.4976192,
+        34.703755
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.4961773,
+          34.7025087
+        ]
+      }
+    }
+  },
+  "godzilla8": {
+    "query": "Godzilla Head Shinjuku",
+    "source": "https://www.openstreetmap.org/way/820507320",
+    "retrieved": "2026-11-28",
+    "precision": "Совпадение названия и города проверено по Nominatim/OSM. Ориентир объекта, не платформа и не проверенный вход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "place_id": 265570096,
+        "osm_type": "way",
+        "osm_id": 820507320,
+        "place_rank": 30,
+        "category": "tourism",
+        "type": "artwork",
+        "importance": 0.3272701010450185,
+        "addresstype": "tourism",
+        "name": "ゴジラヘッド",
+        "display_name": "ゴジラヘッド, セントラルロード, 歌舞伎町一丁目, 歌舞伎町, 新宿区, 東京都, 160-0021, 日本",
+        "sourceURL": "https://www.openstreetmap.org/way/820507320"
+      },
+      "bbox": [
+        139.7018218,
+        35.6950069,
+        139.7019367,
+        35.6951381
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7018821,
+          35.6950695
+        ]
+      }
+    }
+  },
+  "kabukicho8": {
+    "query": "Kabukicho Shinjuku",
+    "source": "https://www.openstreetmap.org/relation/17081657",
+    "retrieved": "2026-11-28",
+    "precision": "Совпадение названия и города проверено по Nominatim/OSM. Ориентир объекта, не платформа и не проверенный вход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "place_id": 263417859,
+        "osm_type": "relation",
+        "osm_id": 17081657,
+        "place_rank": 20,
+        "category": "boundary",
+        "type": "administrative",
+        "importance": 0.4918621087965109,
+        "addresstype": "quarter",
+        "name": "歌舞伎町",
+        "display_name": "歌舞伎町, 新宿区, 東京都, 160-0021, 日本",
+        "sourceURL": "https://www.openstreetmap.org/relation/17081657"
+      },
+      "bbox": [
+        139.6987059,
+        35.6926807,
+        139.7075066,
+        35.6982902
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7027105,
+          35.6945429
+        ]
+      }
+    }
+  },
+  "omoide8": {
+    "query": "Omoide Yokocho Shinjuku",
+    "source": "https://www.openstreetmap.org/node/4154282189",
+    "retrieved": "2026-11-28",
+    "precision": "Совпадение названия и города проверено по Nominatim/OSM. Ориентир объекта, не платформа и не проверенный вход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "place_id": 428607631,
+        "osm_type": "node",
+        "osm_id": 4154282189,
+        "place_rank": 25,
+        "category": "place",
+        "type": "locality",
+        "importance": 0.21584611680957558,
+        "addresstype": "locality",
+        "name": "思い出横丁",
+        "display_name": "思い出横丁, 西新宿一丁目, 西新宿, 新宿区, 東京都, 160-0023, 日本",
+        "sourceURL": "https://www.openstreetmap.org/node/4154282189"
+      },
+      "bbox": [
+        139.6895016,
+        35.6830689,
+        139.7095016,
+        35.7030689
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6995016,
+          35.6930689
+        ]
+      }
+    }
+  },
+  "tianhe29": {
+    "query": "体育西路, 天河南街道, 天河区, 广州市, 广东省, 510620, 中国",
+    "source": "https://www.openstreetmap.org/node/6839413181",
+    "retrieved": "2026-11-28",
+    "coordinateSystem": "WGS-84",
+    "precision": "Проверено название станции и город по OSM/Nominatim. Общая точка станции, не платформа/выход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "place_id": 237415795,
+        "osm_type": "node",
+        "osm_id": 6839413181,
+        "place_rank": 30,
+        "category": "railway",
+        "type": "station",
+        "importance": 0.41335888403333815,
+        "addresstype": "railway",
+        "name": "体育西路",
+        "display_name": "体育西路, 天河南街道, 天河区, 广州市, 广东省, 510620, 中国",
+        "sourceURL": "https://www.openstreetmap.org/node/6839413181"
+      },
+      "bbox": [
+        113.3111354,
+        23.1288184,
+        113.3211354,
+        23.1388184
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.3161354,
+          23.1338184
+        ]
+      }
+    }
+  },
+  "caoqiao10": {
+    "query": "草桥, 镇国寺北路, 玉泉营街道, 丰台区, 北京市, 100069, 中国",
+    "source": "https://www.openstreetmap.org/node/9385116433",
+    "retrieved": "2026-11-28",
+    "coordinateSystem": "WGS-84",
+    "precision": "Проверено название станции и город по OSM/Nominatim. Общая точка станции, не платформа/выход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "place_id": 221541903,
+        "osm_type": "node",
+        "osm_id": 9385116433,
+        "place_rank": 30,
+        "category": "railway",
+        "type": "station",
+        "importance": 0.3678453393566702,
+        "addresstype": "railway",
+        "name": "草桥",
+        "display_name": "草桥, 镇国寺北路, 玉泉营街道, 丰台区, 北京市, 100069, 中国",
+        "sourceURL": "https://www.openstreetmap.org/node/9385116433"
+      },
+      "bbox": [
+        116.3374361,
+        39.8411391,
+        116.3474361,
+        39.8511391
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3424361,
+          39.8461391
+        ]
+      }
+    }
+  },
+  "qianmenMetro10": {
+    "query": "前门, 前门3号通道, 前门东大街社区, 前门街道, 首都功能核心区, 东城区, 北京市, 100010, 中国",
+    "source": "https://www.openstreetmap.org/node/6724644886",
+    "retrieved": "2026-11-28",
+    "coordinateSystem": "WGS-84",
+    "precision": "Проверено название станции и город по OSM/Nominatim. Общая точка станции, не платформа/выход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "place_id": 221075198,
+        "osm_type": "node",
+        "osm_id": 6724644886,
+        "place_rank": 30,
+        "category": "railway",
+        "type": "station",
+        "importance": 0.37978567549726355,
+        "addresstype": "railway",
+        "name": "前门",
+        "display_name": "前门, 前门3号通道, 前门东大街社区, 前门街道, 首都功能核心区, 东城区, 北京市, 100010, 中国",
+        "sourceURL": "https://www.openstreetmap.org/node/6724644886"
+      },
+      "bbox": [
+        116.3879416,
+        39.8932814,
+        116.3979416,
+        39.9032814
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3929416,
+          39.8982814
+        ]
+      }
+    }
+  },
+  "jingshanMetro11": {
+    "query": "南锣鼓巷, 地安门东大街, 福祥社区, 交道口街道, 首都功能核心区, 东城区, 北京市, 100010, 中国",
+    "source": "https://www.openstreetmap.org/node/6497773831",
+    "retrieved": "2026-11-28",
+    "coordinateSystem": "WGS-84",
+    "precision": "Проверено название станции и город по OSM/Nominatim. Общая точка станции, не платформа/выход.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "place_id": 230073497,
+        "osm_type": "node",
+        "osm_id": 6497773831,
+        "place_rank": 30,
+        "category": "railway",
+        "type": "station",
+        "importance": 0.3750543179568698,
+        "addresstype": "railway",
+        "name": "南锣鼓巷",
+        "display_name": "南锣鼓巷, 地安门东大街, 福祥社区, 交道口街道, 首都功能核心区, 东城区, 北京市, 100010, 中国",
+        "sourceURL": "https://www.openstreetmap.org/node/6497773831"
+      },
+      "bbox": [
+        116.3926888,
+        39.9273094,
+        116.4026888,
+        39.9373094
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3976888,
+          39.9323094
+        ]
+      }
+    }
+  },
+  "airportExpress11": {
+    "query": "草桥, 镇国寺北路, 玉泉营街道, 丰台区, 北京市, 100069, 中国",
+    "source": "https://www.openstreetmap.org/node/9385116433",
+    "retrieved": "2026-11-28",
+    "coordinateSystem": "WGS-84",
+    "precision": "Станция Caoqiao: пересадку на нужную платформу Airport Express уточнить.",
+    "feature": {
+      "type": "Feature",
+      "properties": {
+        "place_id": 221541903,
+        "osm_type": "node",
+        "osm_id": 9385116433,
+        "place_rank": 30,
+        "category": "railway",
+        "type": "station",
+        "importance": 0.3678453393566702,
+        "addresstype": "railway",
+        "name": "草桥",
+        "display_name": "草桥, 镇国寺北路, 玉泉营街道, 丰台区, 北京市, 100069, 中国",
+        "sourceURL": "https://www.openstreetmap.org/node/9385116433"
+      },
+      "bbox": [
+        116.3374361,
+        39.8411391,
+        116.3474361,
+        39.8511391
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3424361,
+          39.8461391
+        ]
+      }
+    }
   }
 }
