@@ -56,3 +56,8 @@ body,button,input,select,textarea,h1,h2,h3,h4,.hero h1,.leaflet-container,.leafl
 .travel-guard>.guard-panel{margin:0}.guard-panel>summary{font-size:20px;font-weight:700;cursor:pointer;min-height:44px;display:list-item;padding:8px 0}.guard-panel:not([open])>summary{font-size:17px}@media(max-width:800px){.travel-guard{padding:10px 14px;margin:12px 0}.travel-guard button,.guard-link{max-width:100%;white-space:normal}.guard-panel>summary{font-size:17px}}
 
 .sunrise-day{margin:16px 0;padding:16px;border-left:4px solid #bd4f38;border-radius:8px;background:#eeeade;overflow-wrap:anywhere}.sunrise-day h3{font-size:22px;margin:0 0 8px}.sunrise-day p{font-size:16px;line-height:1.5}.sunrise-day small{display:block;font-size:13px;line-height:1.5}.sunrise-day button{font:inherit;min-height:44px;max-width:100%;white-space:normal}
+
+#autoRoadStatus{padding:12px;border-left:4px solid #315d98;background:#e9ede4;font-size:14px}.route-stage-link{display:inline-block;padding:10px;border:1px solid #b8c7bd;border-radius:8px;min-height:44px}#navigationStages li{margin:14px 0}#navigationStages p{font-size:14px;line-height:1.5}
+
+/* Keep navigation controls reachable below tall map content. */
+.map-column{position:static}
