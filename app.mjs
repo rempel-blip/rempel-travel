@@ -23,7 +23,13 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>
 const KEY='rempel-travel-v1',labels=PRIORITY_LABELS;let storageOK=true;
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch{return {};}}
 export function cleanState(v){const ids=new Set(places.map(p=>p.id));if(!v||typeof v!=='object')throw Error('Неверный формат файла');return {shopSkips:cleanShopSkips(v.shopSkips),shopNotes:cleanShopNotes(v.shopNotes),purchases:cleanPurchases(v.purchases),transferChecks:cleanTransferChecks(v.transferChecks),locationChoices:cleanLocationChoices(v.locationChoices,ids),mapMode:v.mapMode==='google'?'google':'route',journey:cleanJourney(v.journey,places,days),variant:v.variant==='B'?'B':'A',visited:Object.fromEntries(Object.entries(v.visited||{}).filter(([k,x])=>ids.has(k)&&typeof x==='boolean')),priorities:Object.fromEntries(Object.entries(v.priorities||{}).filter(([k,x])=>ids.has(k)&&Object.keys(labels).includes(x)))};}
-let state=cleanState(read()),date=days[0].date,geo={},shown=[],map,layer,weatherToken=0,modalId=null,mapMode=state.mapMode,googlePlaceId='',basemapMounted=false,mobileScreen='day',lastMobileDay=days[0].date,lastMobileCatalog='catalog';
+function openingRouteDate(){
+ const now=new Date();
+ const localDate=[now.getFullYear(),now.getMonth()+1,now.getDate()]
+  .map(part=>String(part).padStart(2,'0')).join('-');
+ return days.find(day=>day.date===localDate)?.date??days[0].date;
+}
+let state=cleanState(read()),date=openingRouteDate(),geo={},shown=[],map,layer,weatherToken=0,modalId=null,mapMode=state.mapMode,googlePlaceId='',basemapMounted=false,mobileScreen='day',lastMobileDay=date,lastMobileCatalog='catalog';
 try{if(localStorage.getItem('rempel-map-all-version')!=='48'){state.mapMode=mapMode='route';localStorage.setItem('rempel-map-all-version','48');}}catch{}
 let scheduleUI;let guardUI;let journeyUI,roadUI,roadLayer,mapFit=()=>{},mapFocus=null;
 function setVisited(id,value,method='manual'){state.visited[id]=value;if(value){delete state.shopSkips[id];state.journey.visits[id]={at:Date.now(),method};const p=places.find(p=>p.id===id);if(p)delete state.journey.skipped[p.date+'|'+id];}else delete state.journey.visits[id];}
@@ -169,6 +175,21 @@ journeyUI=mountJourney({root:$('#journeyFollow'),getModel:()=>({date,days,places
 roadUI=mountRoadRoutes({root:$('#roadRoutes'),getModel:()=>({date,days,hotels,places:effective(),journey:state.journey}),coordinate,priority:p=>priorityFor(p,state.variant),clear:()=>roadLayer?.clearLayers(),draw:roads=>{if(!roadLayer)return;roadLayer.clearLayers();for(const r of roads)L.polyline(r.coordinates,{color:r.mode==='walking'?'#bd4c34':'#315d98',weight:5,opacity:.9}).bindTooltip(esc(r.from+' → '+r.to)).addTo(roadLayer);},showMap:selection=>{if(isMobile())applyMobileView('map');setMapMode('route');if(roadLayer?.getLayers().length){const points=Array.isArray(selection)?selection.flatMap(r=>r.coordinates):roadLayer.getLayers().flatMap(l=>l.getLatLngs());mapFocus={bounds:points};const bounds=L.latLngBounds(points);map.fitBounds(bounds,{padding:[25,25],maxZoom:16});}$('#map').scrollIntoView({block:'center',behavior:'smooth'});}});
 const scheduleRoot=document.createElement('section');scheduleRoot.id='daySchedule';scheduleRoot.className='day-schedule';document.querySelector('#journeyFollow').before(scheduleRoot);scheduleUI=mountDaySchedule({root:scheduleRoot,getModel:()=>({date,days,hotels,places:effective(),journey:state.journey}),coordinate,priority:p=>priorityFor(p,state.variant),notify:toast,onDetail:detail,solarFor:(p,viewDate)=>{const day=days.find(d=>d.date===viewDate),c=coordinate(p.id)||coordinate(day?.geo);if(!day||!c)return null;const t=SunCalc.getTimes(new Date(viewDate+'T12:00:00'+offsetFor(p)),...c),fmt=x=>Number.isFinite(x?.getTime())?new Intl.DateTimeFormat('ru',{timeZone:zoneFor(p),hour:'2-digit',minute:'2-digit'}).format(x):null;return {sunrise:fmt(t.sunrise),sunset:fmt(t.sunset)};}});
 const guardRoot=document.createElement('div');document.querySelector('#journeyFollow').before(guardRoot);guardUI=mountTravelGuard({root:guardRoot,days,places,getPlaces:effective,coordinate,visited:()=>state.visited,selectedDay:()=>days.find(d=>d.date===date),notify:toast,solar:(day,c)=>{const t=SunCalc.getTimes(new Date(day.date+'T12:00:00'+offsetFor(day)),...c);return {sunrise:t.sunrise.getTime(),sunset:t.sunset.getTime()};}});const audit=document.createElement('section');audit.className='travel-guard';audit.innerHTML='<details><summary>Итоговая ревизия 28 ноября · ограничения и проверка</summary>'+auditNotes.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>';guardRoot.after(audit);save();render();renderWeather(true);startWeatherRefresh({refresh:()=>renderWeather(true)});applyMobileView('day',false);setMapMode(state.mapMode);$('#retryMap').onclick=()=>{if(mapMode==='google'){const frame=$('#googleFrame');frame.src=googleEmbedURL(googleQuery());}else if(basemapMounted){map.invalidateSize();$('#mapProvider').onchange();}};if(map){requestAnimationFrame(()=>map.invalidateSize());if(globalThis.ResizeObserver){let previousSize='';new ResizeObserver(()=>{const node=map.getContainer(),size=node.clientWidth+'x'+node.clientHeight;if(previousSize===size)return;previousSize=size;map.invalidateSize({pan:false});if(node.clientWidth&&node.clientHeight)mapFit();}).observe(document.getElementById('map'));}}
+function showOpeningRoute(){
+ const nextDate=openingRouteDate();
+ if(date!==nextDate){
+  date=nextDate;
+  render();
+  renderWeather();
+ }
+ if(isMobile()&&mobileScreen!=='day')applyMobileView('day',false);
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible')showOpeningRoute();
+});
+addEventListener('pageshow',event=>{
+ if(event.persisted)showOpeningRoute();
+});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>toast('Офлайн-режим не включился. Откройте приложение по HTTPS или localhost.'));
 
 
