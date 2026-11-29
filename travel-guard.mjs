@@ -35,11 +35,63 @@ export const DEADLINE_BUDGETS={
 export function reverseBudget(b){let cursor=b.deadline;const out=[];for(const [label,minutes]of [...b.items].reverse()){const end=cursor;cursor-=minutes*60000;out.unshift({label,minutes,start:cursor,end});}return {start:cursor,end:b.deadline,total:b.items.reduce((s,x)=>s+x[1],0),steps:out};}
 const icsText=x=>String(x??'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
 const utc=x=>new Date(x).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z/,'Z');
-export function calendarICS(events=CLOCK_EVENTS){const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//REMPEL TRAVEL//Trip 2026//RU','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:REMPEL TRAVEL · важные отправления','X-PUBLISHED-TTL:PT1H'];for(const e of events){lines.push('BEGIN:VEVENT','UID:'+e.id+'@rempel-travel','DTSTAMP:20261128T090000Z','SEQUENCE:1','DTSTART:'+utc(e.epoch),'DTEND:'+utc(e.epoch+15*60000),'SUMMARY:'+icsText(e.name),'DESCRIPTION:'+icsText((e.note||'')+' Все времена учитывают местный часовой пояс. '+(e.confirmed?'По сохранённым билетам / подтверждению.':'Плановый ориентир, не подтверждённое расписание.')),'URL:https://rempel-blip.github.io/rempel-travel/');for(const trigger of ['-PT60M','PT0M'])lines.push('BEGIN:VALARM','TRIGGER:'+trigger,'ACTION:DISPLAY','DESCRIPTION:'+icsText(e.name),'END:VALARM');lines.push('END:VEVENT');}lines.push('END:VCALENDAR');return lines.flatMap(line=>{const chunks=[];let part='',bytes=0;for(const ch of line){const n=new TextEncoder().encode(ch).length;if(bytes+n>72){chunks.push(part);part=' '+ch;bytes=1+n;}else{part+=ch;bytes+=n;}}chunks.push(part);return chunks;}).join('\r\n')+'\r\n';}
+const calendarRevision='20261129T195100Z';
+const calendarCountries=['RU','CN','JP'];
+function calendarZone(country){
+ const zone=zoneFor({country}),offset=offsetFor({country}).replace(':','');
+ return ['BEGIN:VTIMEZONE','TZID:'+zone,'BEGIN:STANDARD','DTSTART:20260101T000000',
+  'TZOFFSETFROM:'+offset,'TZOFFSETTO:'+offset,'END:STANDARD','END:VTIMEZONE'];
+}
+function calendarLocalTime(epoch,country){
+ const offset=offsetFor({country});
+ const minutes=Number(offset.slice(1,3))*60+Number(offset.slice(4));
+ return utc(epoch+(offset[0]==='-'?-1:1)*minutes*60000).slice(0,-1);
+}
+export function calendarICS(events=CLOCK_EVENTS){
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//REMPEL TRAVEL//Trip 2026//RU',
+  'CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:REMPEL TRAVEL · важные отправления','X-PUBLISHED-TTL:PT1H'];
+ for(const country of calendarCountries){
+  if(events.some(e=>e.country===country))lines.push(...calendarZone(country));
+ }
+ for(const e of events){
+  const zone=e.country?zoneFor(e):null;
+  const dateProperty=zone?';TZID='+zone+':':':';
+  const formatTime=epoch=>zone?calendarLocalTime(epoch,e.country):utc(epoch);
+  const localTime=zone?'Местное время события: '+e.date.split('-').reverse().join('.')+
+   ', '+e.time+' (UTC'+offsetFor(e)+', '+zone+'). ':'';
+  const status=e.confirmed?'По сохранённым билетам / подтверждению.':'Плановый ориентир, не подтверждённое расписание.';
+  lines.push('BEGIN:VEVENT','UID:'+e.id+'@rempel-travel','DTSTAMP:'+calendarRevision,'SEQUENCE:2',
+   'DTSTART'+dateProperty+formatTime(e.epoch),'DTEND'+dateProperty+formatTime(e.epoch+15*60000),
+   'SUMMARY:'+icsText(e.name),'DESCRIPTION:'+icsText(localTime+[e.note,status].filter(Boolean).join(' ')),
+   'URL:https://rempel-blip.github.io/rempel-travel/');
+  for(const trigger of ['-PT60M','PT0M']){
+   lines.push('BEGIN:VALARM','TRIGGER:'+trigger,'ACTION:DISPLAY','DESCRIPTION:'+icsText(e.name),'END:VALARM');
+  }
+  lines.push('END:VEVENT');
+ }
+ lines.push('END:VCALENDAR');
+ const encoder=new TextEncoder();
+ return lines.flatMap(line=>{
+  const chunks=[];
+  let part='',bytes=0;
+  for(const ch of line){
+   const length=encoder.encode(ch).length;
+   if(bytes+length>72){
+    chunks.push(part);
+    part=' ';
+    bytes=1;
+   }
+   part+=ch;
+   bytes+=length;
+  }
+  chunks.push(part);
+  return chunks;
+ }).join('\r\n')+'\r\n';
+}
 export function dueAlarms(events,now,seen={},lookback=120000){return events.flatMap(e=>[60,0].map(before=>({key:e.id+'|'+before,event:e,before,at:e.epoch-before*60000}))).filter(a=>!seen[a.key]&&a.at<=now&&now-a.at<=lookback);}
 export function assessLight(hours){if(!hours?.length)return {status:'unknown',text:'Нет почасовых данных для оценки.'};const finite=(key,fn)=>{const xs=hours.map(x=>x[key]).filter(Number.isFinite);return xs.length?fn(...xs):null;};const cloud=finite('cloud',Math.max),rain=finite('rain',Math.max),visibility=finite('visibility',Math.min),fog=hours.some(x=>[45,48].includes(x.code));const bad=fog||(cloud!==null&&cloud>=80)||(rain!==null&&rain>=40)||(visibility!==null&&visibility<5000);return {status:bad?'poor':cloud===null||rain===null||visibility===null?'unknown':'reasonable',cloud,rain,visibility,text:(fog?'Туман. ':'')+'Облачность '+(cloud??'нет данных')+'%; вероятность осадков '+(rain??'нет данных')+'%; видимость '+(visibility===null?'нет данных':Math.round(visibility/1000)+' км')+'. Это модельный прогноз, не гарантия видимости.'};}
 export function lightSlots(day,solar){const sunset=solar?.sunset;return [{key:day.date+'|evening',at:at(new Date(Date.parse(day.date+'T12:00Z')-86400000).toISOString().slice(0,10),'20:00',day.country),kind:'sunrise'},{key:day.date+'|morning',at:at(day.date,'05:00',day.country),kind:'sunrise'},...(Number.isFinite(sunset)?[{key:day.date+'|sunset',at:sunset-7200000,kind:'sunset'}]:[])];}
-export function guardPanelHTML(){return `<section id="travelGuard" class="travel-guard"><details class="guard-panel"><summary>Отправления, погода и календарь</summary><p>Все часы указаны по месту поездки. Расчёты транспорта — запасы плана, а не расписание поездов.</p><div id="criticalStatus" role="status"></div><div class="guard-actions"><a class="guard-link" href="webcal://rempel-blip.github.io/rempel-travel/rempel-trip.ics">Календарь iPhone → Подписаться</a><a class="guard-link" href="./rempel-trip.ics" download>Скачать .ics с напоминаниями</a><button id="guardSound" type="button">Включить звук и проверить сигнал</button></div><p id="guardSoundStatus">Звук выключен. При закрытом приложении этот звуковой таймер не работает.</p><details><summary>Как подключить календарь на iPhone</summary><ol><li>Нажмите «Календарь iPhone → Подписаться», подтвердите подписку в системном календаре.</li><li>Если ссылка не открывается: Календарь → Календари → Добавить календарь → Добавить подписной календарь. Адрес: https://rempel-blip.github.io/rempel-travel/rempel-trip.ics</li><li>Если есть переключатель удаления уведомлений — выключите его. В настройках iPhone разрешите уведомления и звук для «Календаря».</li><li>Откройте событие и убедитесь, что напоминания за час и в момент события сохранились. Подписные календари могут игнорировать VALARM; тогда импортируйте .ics в личный календарь и проверьте напоминания там.</li><li>Для теста нажмите ниже «Тест календаря через 5 минут», импортируйте файл в личный календарь, закройте REMPEL TRAVEL и заблокируйте экран. Сообщите, пришло ли уведомление со звуком.</li></ol><button id="testCalendar" type="button">Тест календаря через 5 минут</button><p>Оповещения зависят от iOS, режима «Фокусирование», настроек звука и обновления подписки. Календарь не меняет системные будильники. На критические выезды дополнительно поставьте обычные будильники телефона.</p></details><details><summary>Обратный расчёт от дедлайнов</summary><div id="deadlineBudgets"></div><p>Hikari 642: время отправления из Киото не подтверждено, поэтому точный обратный расчёт от поезда не выдуман. Для шаттла расчёт ведётся от подтверждённого сбора 11:35.</p></details><h3>Оценка света по погоде</h3><button id="checkLight" type="button">Проверить условия выбранного дня</button><div id="lightAdvice" role="status">В 20:00 проверяем следующий рассвет, в 05:00 повторяем, за 2 часа до заката — вечерний свет, пока приложение открыто. При закрытии — отдельный фоновый мониторинг, не таймер этой страницы.</div><details><summary>Честный статус фоновых уведомлений</summary><p>Web Push пока не подключён: необходим сервер отправки и сохранение подписки iPhone. GitHub Pages сам push не отправляет. Календарь работает через iOS при закрытом REMPEL TRAVEL, но доставку и звук нужно подтвердить тестом на телефоне. Погодный мониторинг в Codex — отдельный канал: его уведомления требуют разрешения приложения Codex/ChatGPT на телефоне. Изменения маршрута всегда подтверждаются вручную.</p></details></details></section>`;}
+export function guardPanelHTML(){return `<section id="travelGuard" class="travel-guard"><details class="guard-panel"><summary>Отправления, погода и календарь</summary><p>Все часы указаны по месту поездки. Расчёты транспорта — запасы плана, а не расписание поездов.</p><div id="criticalStatus" role="status"></div><div class="guard-actions"><a class="guard-link" href="webcal://rempel-blip.github.io/rempel-travel/rempel-trip.ics">Календарь iPhone → Подписаться</a><a class="guard-link" href="./rempel-trip.ics" download>Скачать .ics с напоминаниями</a><button id="guardSound" type="button">Включить звук и проверить сигнал</button></div><p id="guardSoundStatus">Звук выключен. При закрытом приложении этот звуковой таймер не работает.</p><details><summary>Как подключить календарь на iPhone</summary><ol><li>Нажмите «Календарь iPhone → Подписаться», подтвердите подписку в системном календаре.</li><li>Если ссылка не открывается: Календарь → Календари → Добавить календарь → Добавить подписной календарь. Адрес: https://rempel-blip.github.io/rempel-travel/rempel-trip.ics</li><li>В описании каждого события указано местное время по маршруту. Сетка «Календаря» показывает события в часовом поясе iPhone или в поясе, выбранном в настройках «Календаря».</li><li>Если есть переключатель удаления уведомлений — выключите его. В настройках iPhone разрешите уведомления и звук для «Календаря».</li><li>Откройте событие и убедитесь, что напоминания за час и в момент события сохранились. Подписные календари могут игнорировать VALARM; тогда импортируйте .ics в личный календарь и проверьте напоминания там.</li><li>Для теста нажмите ниже «Тест календаря через 5 минут», импортируйте файл в личный календарь, закройте REMPEL TRAVEL и заблокируйте экран. Сообщите, пришло ли уведомление со звуком.</li></ol><button id="testCalendar" type="button">Тест календаря через 5 минут</button><p>Оповещения зависят от iOS, режима «Фокусирование», настроек звука и обновления подписки. Календарь не меняет системные будильники. На критические выезды дополнительно поставьте обычные будильники телефона.</p></details><details><summary>Обратный расчёт от дедлайнов</summary><div id="deadlineBudgets"></div><p>Hikari 642: время отправления из Киото не подтверждено, поэтому точный обратный расчёт от поезда не выдуман. Для шаттла расчёт ведётся от подтверждённого сбора 11:35.</p></details><h3>Оценка света по погоде</h3><button id="checkLight" type="button">Проверить условия выбранного дня</button><div id="lightAdvice" role="status">В 20:00 проверяем следующий рассвет, в 05:00 повторяем, за 2 часа до заката — вечерний свет, пока приложение открыто. При закрытии — отдельный фоновый мониторинг, не таймер этой страницы.</div><details><summary>Честный статус фоновых уведомлений</summary><p>Web Push пока не подключён: необходим сервер отправки и сохранение подписки iPhone. GitHub Pages сам push не отправляет. Календарь работает через iOS при закрытом REMPEL TRAVEL, но доставку и звук нужно подтвердить тестом на телефоне. Погодный мониторинг в Codex — отдельный канал: его уведомления требуют разрешения приложения Codex/ChatGPT на телефоне. Изменения маршрута всегда подтверждаются вручную.</p></details></details></section>`;}
 export function mountTravelGuard({root,days,places,getPlaces=()=>places,coordinate,visited=()=>({}),solar,selectedDay,notify=()=>{}}){
  root.innerHTML=guardPanelHTML();root.querySelector(".guard-panel").open=!matchMedia("(max-width:800px)").matches;let enabled=false,ctx,lastTick=Date.now(),checking=false;let seen={};try{seen=JSON.parse(localStorage.getItem('rempel-guard-seen')||'{}');}catch{}const save=()=>{try{localStorage.setItem('rempel-guard-seen',JSON.stringify(seen));}catch{}};
  const format=(t,country)=>new Intl.DateTimeFormat('ru',{timeZone:zoneFor({country}),dateStyle:'short',timeStyle:'short'}).format(t);
