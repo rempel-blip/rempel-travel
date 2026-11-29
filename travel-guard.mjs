@@ -7,24 +7,24 @@ export const offsetFor=p=>p.country==='CN'?'+08:00':p.country==='RU'?'+03:00':'+
 export const at=(date,time,country='JP')=>Date.parse(date+'T'+time+':00'+offsetFor({country}));
 export const localDate=(now,zone)=>new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
 export const CLOCK_EVENTS=[
- {id:'svo-arrive',date:'2026-11-28',time:'20:15',country:'RU',name:'Быть в SVO за 3 часа до CZ656',note:'Плановый запас; терминал, путь и окончание регистрации сверить по билету.'},
- {id:'cz656',date:'2026-11-28',time:'23:15',country:'RU',name:'Вылет CZ656 · SVO → CAN',confirmed:true},
- {id:'can-return',date:'2026-11-30',time:'06:40',country:'CN',name:'Быть в CAN T2 · получить оставленный багаж',note:'Целевое прибытие, не время первого метро. Если метро не обеспечивает запас — такси раньше.'},
- {id:'cz389',date:'2026-11-30',time:'09:40',country:'CN',name:'Вылет CZ389 · CAN → KIX',confirmed:true},
- {id:'shuttle-meeting',date:'2026-12-05',time:'11:35',name:'Сбор у статуи West Exit Odawara',note:'Крайний сбор, подтверждён отелем. Шаттл отправляется 11:45.',confirmed:true},
- {id:'shuttle',date:'2026-12-05',time:'11:45',name:'Отправление Prince Hotels Shuttle → Ryuguden',confirmed:true},
+ {id:'svo-arrive',calendarPoint:true,date:'2026-11-28',time:'20:15',country:'RU',name:'Быть в SVO за 3 часа до CZ656',note:'Плановый запас; терминал, путь и окончание регистрации сверить по билету.'},
+ {id:'cz656',calendarPoint:true,date:'2026-11-28',time:'23:15',country:'RU',name:'Вылет CZ656 · SVO → CAN',confirmed:true},
+ {id:'can-return',calendarPoint:true,date:'2026-11-30',time:'06:40',country:'CN',name:'Быть в CAN T2 · получить оставленный багаж',note:'Целевое прибытие, не время первого метро. Если метро не обеспечивает запас — такси раньше.'},
+ {id:'cz389',calendarPoint:true,date:'2026-11-30',time:'09:40',country:'CN',name:'Вылет CZ389 · CAN → KIX',confirmed:true},
+ {id:'shuttle-meeting',calendarPoint:true,date:'2026-12-05',time:'11:35',name:'Сбор у статуи West Exit Odawara',note:'Крайний сбор, подтверждён отелем. Шаттл отправляется 11:45.',confirmed:true},
+ {id:'shuttle',calendarPoint:true,date:'2026-12-05',time:'11:45',name:'Отправление Prince Hotels Shuttle → Ryuguden',confirmed:true},
  {id:'onsen',date:'2026-12-06',time:'06:00',name:'Начало онсэна Ryuguden · к рассвету',note:'Доступ в раннее время уточнить у отеля.'},
  {id:'sky',date:'2026-12-07',time:'15:00',name:'Shibuya Sky · вход 15:00–15:20',note:'Фиксированное окно из вашего плана. Сверить наличие билета.'},
- {id:'hotel-luggage',date:'2026-12-10',time:'10:45',name:'Вернуться в Tourist за багажом',note:'Если задержались — прекратить менее приоритетные посещения и идти в отель.'},
- {id:'hotel-depart',date:'2026-12-10',time:'11:00',name:'Выйти из Tourist → Akihabara → Hamamatsucho → Haneda T3',note:'Получить весь багаж. Цель аэропорт 12:00–12:15, Tax Free до сдачи багажа.'},
- {id:'haneda-arrive',date:'2026-12-10',time:'12:00',name:'Haneda T3 · Tax Free до сдачи багажа',note:'План прибытия 12:00–12:15. Начать таможенное подтверждение, резерв минимум 45 минут.'},
- {id:'cz648',date:'2026-12-10',time:'15:40',name:'Вылет CZ648 · HND T3 → PKX',note:'Прилёт PKX 18:50, местное время Китая.',confirmed:true},
+ {id:'hotel-luggage',calendarPoint:true,date:'2026-12-10',time:'10:45',name:'Вернуться в Tourist за багажом',note:'Если задержались — прекратить менее приоритетные посещения и идти в отель.'},
+ {id:'hotel-depart',calendarPoint:true,date:'2026-12-10',time:'11:00',name:'Выйти из Tourist → Akihabara → Hamamatsucho → Haneda T3',note:'Получить весь багаж. Цель аэропорт 12:00–12:15, Tax Free до сдачи багажа.'},
+ {id:'haneda-arrive',calendarPoint:true,date:'2026-12-10',time:'12:00',name:'Haneda T3 · Tax Free до сдачи багажа',note:'План прибытия 12:00–12:15. Начать таможенное подтверждение, резерв минимум 45 минут.'},
+ {id:'cz648',calendarPoint:true,date:'2026-12-10',time:'15:40',name:'Вылет CZ648 · HND T3 → PKX',note:'Прилёт PKX 18:50, местное время Китая.',confirmed:true},
  {id:'jingshan-ticket',date:'2026-12-10',time:'12:00',country:'CN',name:'Проверить билет Цзиншаня на 11 декабря',note:'Онлайн через Visiting Beijing Parks / 畅游公园. Альтернатива — касса с паспортом; +86-10-64038098. Не откладывать вопрос на раннее утро.'},
  {id:'beijing-wake',date:'2026-12-11',time:'05:00',country:'CN',name:'Подъём · Цзиншань и вылет в Москву',note:'Поставить также обычный будильник телефона.'},
- {id:'beijing-spa',date:'2026-12-11',time:'06:00',country:'CN',name:'Выйти из SPA → Цзиншань',note:'Первое метро и станцию от выбранного SPA проверить заранее.'},
- {id:'beijing-depart',date:'2026-12-11',time:'08:30',country:'CN',name:'Покинуть район Цзиншаня → PKX',note:'Цель 10:00–10:30; учесть получение багажа. Это время начала пути, не отправление поезда.'},
- {id:'pkx-arrive',date:'2026-12-11',time:'10:00',country:'CN',name:'Быть в PKX · багаж и регистрация CZ341'},
- {id:'cz341',date:'2026-12-11',time:'13:00',country:'CN',name:'Вылет CZ341 · PKX → SVO',note:'Прилёт SVO 16:40, местное время Москвы.',confirmed:true}
+ {id:'beijing-spa',calendarPoint:true,date:'2026-12-11',time:'06:00',country:'CN',name:'Выйти из SPA → Цзиншань',note:'Первое метро и станцию от выбранного SPA проверить заранее.'},
+ {id:'beijing-depart',calendarPoint:true,date:'2026-12-11',time:'08:30',country:'CN',name:'Покинуть район Цзиншаня → PKX',note:'Цель 10:00–10:30; учесть получение багажа. Это время начала пути, не отправление поезда.'},
+ {id:'pkx-arrive',calendarPoint:true,date:'2026-12-11',time:'10:00',country:'CN',name:'Быть в PKX · багаж и регистрация CZ341'},
+ {id:'cz341',calendarPoint:true,date:'2026-12-11',time:'13:00',country:'CN',name:'Вылет CZ341 · PKX → SVO',note:'Прилёт SVO 16:40, местное время Москвы.',confirmed:true}
  ,...SUNRISE_EVENTS].map(e=>({...e,country:e.country||'JP',epoch:at(e.date,e.time,e.country||'JP')})).sort((a,b)=>a.epoch-b.epoch);
 export const DEADLINE_BUDGETS={
  haneda:{deadline:at('2026-12-10','15:40'),items:[['Переход от отеля',15],['Ожидание транспорта',10],['Проезд',40],['Пересадка / переход T3',10],['Tax Free до багажа',45],['Регистрация и сдача багажа',30],['Паспортный контроль',30],['Досмотр',25],['К выходу / посадка',40],['Резерв',35]]},
@@ -35,7 +35,7 @@ export const DEADLINE_BUDGETS={
 export function reverseBudget(b){let cursor=b.deadline;const out=[];for(const [label,minutes]of [...b.items].reverse()){const end=cursor;cursor-=minutes*60000;out.unshift({label,minutes,start:cursor,end});}return {start:cursor,end:b.deadline,total:b.items.reduce((s,x)=>s+x[1],0),steps:out};}
 const icsText=x=>String(x??'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
 const utc=x=>new Date(x).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z/,'Z');
-const calendarRevision='20261129T195100Z';
+const calendarRevision='20261129T201100Z';
 const calendarCountries=['RU','CN','JP'];
 function calendarZone(country){
  const zone=zoneFor({country}),offset=offsetFor({country}).replace(':','');
@@ -60,9 +60,11 @@ export function calendarICS(events=CLOCK_EVENTS){
   const localTime=zone?'Местное время события: '+e.date.split('-').reverse().join('.')+
    ', '+e.time+' (UTC'+offsetFor(e)+', '+zone+'). ':'';
   const status=e.confirmed?'По сохранённым билетам / подтверждению.':'Плановый ориентир, не подтверждённое расписание.';
-  lines.push('BEGIN:VEVENT','UID:'+e.id+'@rempel-travel','DTSTAMP:'+calendarRevision,'SEQUENCE:2',
-   'DTSTART'+dateProperty+formatTime(e.epoch),'DTEND'+dateProperty+formatTime(e.epoch+15*60000),
-   'SUMMARY:'+icsText(e.name),'DESCRIPTION:'+icsText(localTime+[e.note,status].filter(Boolean).join(' ')),
+  lines.push('BEGIN:VEVENT','UID:'+e.id+'@rempel-travel','DTSTAMP:'+calendarRevision,'SEQUENCE:3',
+   'DTSTART'+dateProperty+formatTime(e.epoch));
+  // A DATE-TIME event without DTEND is a single instant in iCalendar.
+  if(!e.calendarPoint)lines.push('DTEND'+dateProperty+formatTime(e.epoch+15*60000));
+  lines.push('SUMMARY:'+icsText(e.name),'DESCRIPTION:'+icsText(localTime+[e.note,status].filter(Boolean).join(' ')),
    'URL:https://rempel-blip.github.io/rempel-travel/');
   for(const trigger of ['-PT60M','PT0M']){
    lines.push('BEGIN:VALARM','TRIGGER:'+trigger,'ACTION:DISPLAY','DESCRIPTION:'+icsText(e.name),'END:VALARM');

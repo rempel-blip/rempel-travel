@@ -1,7 +1,7 @@
 import {savedRoad,loadRoadCache} from './road-cache.mjs?v=82';
 import {routePlan,fetchRoadRoute} from './routing.mjs?v=81';
 import {dayAnchor,pointFor} from './dayplan.mjs?v=81';
-import {at,zoneFor,CLOCK_EVENTS} from './travel-guard.mjs?v=87';
+import {at,zoneFor,CLOCK_EVENTS} from './travel-guard.mjs?v=88';
 
 const finite=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
